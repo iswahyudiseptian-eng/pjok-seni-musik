@@ -1,0 +1,3579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAS Semester 1 • PJOK &amp; Seni Musik Kelas 1 SD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg-page: #f8fafc;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --sky-border: #bae6fd;
+  --primary: #0284c7;
+  --indigo: #4f46e5;
+  --emerald: #059669;
+  --amber: #f59e0b;
+  --danger: #dc2626;
+  --card-bg: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-page);
+  background-image: radial-gradient(#bae6fd 1.8px, transparent 1.8px);
+  background-size: 24px 24px;
+  color: var(--text-dark);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+h1, h2, h3, .font-kids {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+}
+
+/* ==================== STICKY HEADER ==================== */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--sky-border);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.header-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 10px rgba(14, 165, 233, 0.25);
+  flex-shrink: 0;
+}
+
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.brand-title-row h1 {
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.badge-yellow {
+  background: #fef08a;
+  color: #854d0e;
+  border: 1.5px solid #facc15;
+  border-radius: 999px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 10px;
+}
+
+.badge-active-pkg {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: 1.5px solid #7dd3fc;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 2px 10px;
+}
+
+.brand-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+/* ==================== LAYOUT & CARDS ==================== */
+.main-container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+.screen {
+  display: none;
+  animation: fadeUp 0.25s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.panel-card {
+  background: var(--card-bg);
+  border: 2px solid #e2e8f0;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+  margin-bottom: 18px;
+}
+
+/* ==================== 3D TACTILE BUTTONS ==================== */
+.btn-3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 11px 16px;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.94rem;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.14);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+
+.btn-3d:hover:not(:disabled) {
+  filter: brightness(1.03);
+}
+
+.btn-3d:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.14);
+}
+
+.btn-3d:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.btn-sky {
+  background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+  color: #ffffff;
+  border-color: #0284c7;
+}
+
+.btn-emerald {
+  background: linear-gradient(135deg, #10b981, #0d9488);
+  color: #ffffff;
+  border-color: #047857;
+}
+
+.btn-orange {
+  background: linear-gradient(135deg, #f97316, #f59e0b);
+  color: #ffffff;
+  border-color: #ea580c;
+}
+
+.btn-white {
+  background: #ffffff;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+.btn-soft-sky {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: #7dd3fc;
+}
+
+.btn-soft-emerald {
+  background: #d1fae5;
+  color: #047857;
+  border-color: #6ee7b7;
+}
+
+.btn-soft-amber {
+  background: #fef3c7;
+  color: #b45309;
+  border-color: #fcd34d;
+}
+
+.btn-whatsapp {
+  background: #22c55e;
+  color: #ffffff;
+  border-color: #16a34a;
+}
+
+/* ==================== HOME SCREEN ==================== */
+.home-grid-top {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.input-box label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.text-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+  outline: none;
+  background: #ffffff;
+}
+
+.text-input:focus {
+  border-color: #0ea5e9;
+}
+
+.pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.pkg-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 20px;
+  border: 2px solid #e2e8f0;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease;
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.06);
+}
+
+.pkg-card:hover {
+  transform: translateY(-2px);
+}
+
+.pkg-card.selected {
+  border-color: #0284c7;
+  background: #f0f9ff;
+  box-shadow: 0 0 0 3px #bae6fd, 0 4px 0 #0284c7;
+}
+
+.pkg-card-all {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #f0f9ff, #eef2ff);
+}
+
+.pkg-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pkg-emoji {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.pkg-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.pkg-selected-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: #0284c7;
+  color: #ffffff;
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.pkg-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.08rem;
+  color: #0f172a;
+}
+
+.pkg-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.quick-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.mode-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.mode-btn-large {
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 20px;
+  border-radius: 22px;
+}
+
+.mode-btn-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.25rem;
+}
+
+.mode-btn-desc {
+  font-size: 0.86rem;
+  font-weight: 700;
+  opacity: 0.92;
+}
+
+/* ==================== VOICE / NARRATOR BAR ==================== */
+.narrator-settings-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #fffbeb;
+  border: 2px solid #fde68a;
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-top: 14px;
+}
+
+.voice-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 260px;
+  flex-wrap: wrap;
+}
+
+.voice-select {
+  flex: 1 1 180px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 2px solid #fcd34d;
+  background: #ffffff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* ==================== TOP STATUS BAR (CHILD & PARENT) ==================== */
+.session-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+}
+
+.status-pill.connected {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.status-pill.ready {
+  background: #e0f2fe;
+  color: #0369a1;
+  border-color: #7dd3fc;
+}
+
+.status-pill.local {
+  background: #fef9c3;
+  color: #854d0e;
+  border-color: #fde047;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ==================== CHILD QUIZ VIEW ==================== */
+.student-progress-card {
+  background: #ffffff;
+  border: 2px solid #bae6fd;
+  border-radius: 22px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.08);
+}
+
+.progress-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.score-pill {
+  background: #fef3c7;
+  color: #b45309;
+  border: 2px solid #fcd34d;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+}
+
+.progress-track {
+  width: 100%;
+  height: 12px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0ea5e9, #10b981);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.question-card {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 26px;
+  padding: 24px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+}
+
+.q-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.q-topic-badge {
+  background: #f0f9ff;
+  color: #0369a1;
+  border: 2px solid #bae6fd;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.q-audio-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.animate-speaking {
+  animation: pulseWave 0.9s infinite alternate;
+}
+
+@keyframes pulseWave {
+  from { transform: scale(1); box-shadow: 0 5px 0 rgba(234, 88, 12, 0.45); }
+  to { transform: scale(1.04); box-shadow: 0 0 0 6px rgba(249, 115, 22, 0.25); }
+}
+
+.q-counter {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.q-text {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.5rem;
+  color: #0f172a;
+  line-height: 1.35;
+  margin-bottom: 20px;
+}
+
+.options-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.option-row {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.option-card-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 56px 15px 16px;
+  border-radius: 18px;
+  border: 2.5px solid #cbd5e1;
+  font-family: inherit;
+  font-size: 1.12rem;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  color: #0f172a;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.1);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.option-card-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* Pastel Option Colors A (Blue), B (Yellow), C (Purple) */
+.opt-pastel-A {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.opt-pastel-B {
+  background: #fefce8;
+  border-color: #fde047;
+}
+
+.opt-pastel-C {
+  background: #faf5ff;
+  border-color: #d8b4fe;
+}
+
+.option-letter-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.opt-pastel-A .option-letter-badge { background: #2563eb; }
+.opt-pastel-B .option-letter-badge { background: #ca8a04; }
+.opt-pastel-C .option-letter-badge { background: #9333ea; }
+
+.option-card-btn.is-correct {
+  background: #dcfce7 !important;
+  border-color: #16a34a !important;
+  color: #14532d;
+}
+
+.option-card-btn.is-wrong {
+  background: #fee2e2 !important;
+  border-color: #dc2626 !important;
+  color: #7f1d1d;
+}
+
+.option-speak-mini {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.option-speak-mini:hover {
+  background: #e0f2fe;
+  border-color: #38bdf8;
+}
+
+.feedback-banner {
+  margin-top: 18px;
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.feedback-banner.hidden {
+  display: none;
+}
+
+.feedback-banner.correct {
+  background: #dcfce7;
+  border: 2px solid #4ade80;
+  color: #14532d;
+}
+
+.feedback-banner.wrong {
+  background: #fff7ed;
+  border: 2px solid #fdba74;
+  color: #7c2d12;
+}
+
+.q-nav-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+/* ==================== PARENT DASHBOARD ==================== */
+.parent-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.metric-card {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 16px 12px;
+  text-align: center;
+}
+
+.metric-val {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.9rem;
+  color: #0284c7;
+}
+
+.metric-lbl {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.stickers-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.filter-tab {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.filter-tab.active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.parent-q-item {
+  border: 2px solid #e2e8f0;
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 10px;
+  background: #ffffff;
+}
+
+.parent-q-item.status-correct { border-color: #86efac; background: #f0fdf4; }
+.parent-q-item.status-wrong { border-color: #fca5a5; background: #fef2f2; }
+
+.help-alert-banner {
+  background: #fef3c7;
+  border: 2px solid #f59e0b;
+  color: #92400e;
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  font-weight: 800;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.help-alert-banner.show {
+  display: flex;
+}
+
+/* ==================== MODALS & TOAST ==================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.58);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-box {
+  background: #ffffff;
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 26px;
+  padding: 24px;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.animate-pop {
+  animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.86); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.qr-frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: #ffffff;
+  border: 2px solid #bae6fd;
+  border-radius: 20px;
+  margin: 14px 0;
+  min-width: 210px;
+  min-height: 210px;
+}
+
+.qr-frame img, .qr-frame canvas {
+  display: block;
+}
+
+.url-box {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 8px 10px;
+  word-break: break-all;
+  margin-bottom: 14px;
+}
+
+.final-score-box {
+  background: linear-gradient(135deg, #e0f2fe, #eef2ff);
+  border: 2px solid #7dd3fc;
+  border-radius: 20px;
+  padding: 18px;
+  margin: 14px 0;
+}
+
+.final-score-num {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 3rem;
+  color: #0284c7;
+  line-height: 1.1;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 200;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 720px) {
+  .home-grid-top,
+  .mode-entry-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pkg-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .metrics-grid,
+  .stickers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .pkg-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .q-text {
+    font-size: 1.28rem;
+  }
+}
+
+/* ==================== VISUAL CARDS & ARABIC TEXT ==================== */
+.q-visual-card {
+  background: #f8fafc;
+  border: 2px dashed #bae6fd;
+  border-radius: 18px;
+  padding: 14px 16px;
+  text-align: center;
+}
+
+.q-visual-emoji {
+  font-size: 3rem;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.q-visual-caption {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.arabic-big {
+  font-size: 4rem;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.statement-list {
+  padding-left: 20px;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.7;
+}
+
+
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="brand-icon" style="background: linear-gradient(135deg, #10b981, #8b5cf6);" aria-hidden="true">🎵</div>
+        <div>
+          <div class="brand-title-row">
+            <h1>PAS Semester 1 • PJOK &amp; Seni Musik</h1>
+            <span class="badge-yellow">40 SOAL • AUDIO NARATOR</span>
+            <span id="header-active-pkg" class="badge-active-pkg" style="display:none"></span>
+          </div>
+          <p class="brand-subtitle">20 Soal PJOK + 20 Soal Seni Musik Kelas 1 SD • Suara Narator Indonesia • Pantau HP Orang Tua</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ==================== SCREEN 1: HOME ==================== -->
+    <section id="screen-home" class="screen active">
+      <div class="panel-card">
+        <div class="home-grid-top">
+          <div class="input-box">
+            <label for="input-child-name">👦 Nama Siswa (Kelas 1 SD)</label>
+            <input id="input-child-name" class="text-input" type="text" maxlength="32" placeholder="Alvin" />
+          </div>
+          <div class="input-box">
+            <label for="input-room-code">🔑 Kode Sesi (Room ID) Anak &amp; Orang Tua</label>
+            <div class="input-row">
+              <input id="input-room-code" class="text-input" type="text" maxlength="12" value="PAS1" style="text-transform: uppercase;" />
+              <button id="btn-random-room" type="button" class="btn-3d btn-white" style="white-space: nowrap;">🎲 Acak Kode</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <strong class="font-kids" style="font-size: 1.1rem;">📚 Pilih Mata Pelajaran:</strong>
+          <div id="pkg-grid" class="pkg-grid" style="grid-template-columns: repeat(2, 1fr);"></div>
+        </div>
+
+        <div class="narrator-settings-bar">
+          <div class="voice-select-wrap">
+            <label for="select-id-voice" style="font-weight: 800; font-size: 0.86rem;">🎙️ Suara Narator Indonesia:</label>
+            <select id="select-id-voice" class="voice-select"></select>
+          </div>
+          <button id="btn-test-voice" type="button" class="btn-3d btn-soft-amber" style="padding: 8px 14px; font-size: 0.85rem;">
+            🔊 Tes Intonasi Suara
+          </button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <strong class="font-kids" style="font-size: 1.05rem;">📱 Tautan &amp; QR Code Koneksi Perangkat</strong>
+          <button id="btn-toggle-github-cfg" type="button" class="btn-3d btn-white" style="padding: 7px 12px; font-size: 0.82rem;">
+            ⚙️ Atur Link GitHub / WA
+          </button>
+        </div>
+
+        <div id="github-cfg-box" style="display:none; background:#f8fafc; border:2px solid #e2e8f0; border-radius:16px; padding:14px; margin-bottom:14px;">
+          <div class="home-grid-top" style="margin-bottom:10px;">
+            <div class="input-box">
+              <label for="input-github-url">Link GitHub Pages (jika masih buka dari file lokal)</label>
+              <input id="input-github-url" class="text-input" type="url" placeholder="https://iswahyudiseptian-eng.github.io/pjok-seni-musik/" />
+            </div>
+            <div class="input-box">
+              <label for="input-parent-phone">Nomor WhatsApp Orang Tua (opsional)</label>
+              <input id="input-parent-phone" class="text-input" type="tel" placeholder="081234567890" />
+            </div>
+          </div>
+          <button id="btn-save-github-cfg" type="button" class="btn-3d btn-soft-sky">💾 Simpan Link</button>
+        </div>
+
+        <div class="quick-share-row">
+          <button id="btn-copy-child-link" type="button" class="btn-3d btn-soft-sky">📋 Salin Link Tab Anak</button>
+          <button id="btn-qr-child" type="button" class="btn-3d btn-soft-sky">📱 QR Code Tab Anak</button>
+          <button id="btn-copy-parent-link" type="button" class="btn-3d btn-soft-emerald">🔗 Link HP Orang Tua</button>
+          <button id="btn-qr-parent" type="button" class="btn-3d btn-soft-emerald">📲 QR Code HP Orang Tua</button>
+        </div>
+
+        <div class="mode-entry-grid">
+          <button id="btn-enter-child" type="button" class="btn-3d btn-sky mode-btn-large">
+            <span class="mode-btn-title">🎧 Mulai sebagai Anak (Audio)</span>
+            <span class="mode-btn-desc">Soal PJOK &amp; Seni Musik dibacakan narator Indonesia (A, B, C), ada penjelasan langsung.</span>
+          </button>
+          <button id="btn-enter-parent" type="button" class="btn-3d btn-emerald mode-btn-large">
+            <span class="mode-btn-title">👨‍👩‍👧 Masuk sebagai Orang Tua</span>
+            <span class="mode-btn-desc">Pantau jawaban real-time dari HP, kirim stiker penyemangat &amp; lihat rekap nilai.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: MODE ANAK ==================== -->
+    <section id="screen-child" class="screen">
+      <div class="session-topbar">
+        <div id="child-conn-pill" class="status-pill">
+          <span class="status-dot"></span>
+          <span id="child-conn-text">Menyiapkan Koneksi Sesi...</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-child-room-copy" type="button" class="btn-3d btn-white" style="padding:7px 12px; font-size:0.84rem;">SESI: PAS1</button>
+          <button id="btn-switch-to-parent" type="button" class="btn-3d btn-soft-emerald" style="padding:7px 12px; font-size:0.84rem;">Mode Orang Tua</button>
+          <button id="btn-child-home" type="button" class="btn-3d btn-white" style="padding:7px 12px; font-size:0.84rem;">🏠 Beranda</button>
+        </div>
+      </div>
+
+      <div class="student-progress-card">
+        <div class="progress-top-row">
+          <div>
+            <div id="child-pkg-label" class="font-kids" style="font-size:1.1rem; color:#0369a1;">PJOK</div>
+            <div style="font-size:0.86rem; font-weight:700; color:var(--text-muted);">
+              Siswa: <strong id="child-student-label" style="color:var(--text-dark);">Alvin</strong> •
+              <span id="child-answered-label">Terjawab: 0 dari 20 soal</span>
+            </div>
+          </div>
+          <div id="child-score-pill" class="score-pill">⭐ Nilai: 0</div>
+        </div>
+
+        <div class="progress-track">
+          <div id="child-progress-bar" class="progress-fill"></div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end;">
+          <button id="btn-ask-help" type="button" class="btn-3d btn-soft-amber" style="padding:8px 14px; font-size:0.86rem;">
+            🙋‍♂️ Minta Bantuan Orang Tua
+          </button>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header-row">
+          <span id="q-topic-badge" class="q-topic-badge">⚽ PJOK</span>
+          <div class="q-audio-bar">
+            <button id="btn-speak-question" type="button" class="btn-3d btn-orange" style="padding:8px 16px; font-size:0.9rem;">
+              🔊 Dengarkan Soal
+            </button>
+            <button id="btn-toggle-auto" type="button" class="btn-3d btn-soft-sky" style="padding:8px 12px; font-size:0.84rem;">
+              Auto: ON
+            </button>
+            <select id="select-speed" class="voice-select" style="flex:0 0 auto; width:auto;" aria-label="Kecepatan suara">
+              <option value="slow">🐢 Pelan</option>
+              <option value="normal" selected>😊 Normal</option>
+              <option value="fast">⚡ Cepat</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="q-counter" class="q-counter">Soal 1 / 20</div>
+
+        <div id="q-visual-container" style="display:none; margin-bottom:14px;"></div>
+        <h2 id="q-text" class="q-text">Teks soal akan tampil di sini</h2>
+
+        <div id="options-stack" class="options-stack"></div>
+
+        <div id="feedback-banner" class="feedback-banner hidden">
+          <div>
+            <div id="feedback-title" class="font-kids" style="font-size:1.12rem;">🌟 Hebat! Jawabanmu Benar!</div>
+            <div id="feedback-desc" style="font-size:0.92rem; font-weight:700;">Penjelasan singkat</div>
+          </div>
+          <button id="btn-next-now" type="button" class="btn-3d btn-white" style="padding:8px 14px; font-size:0.85rem;">
+            ⏭️ Lanjut Sekarang
+          </button>
+        </div>
+
+        <div class="q-nav-footer">
+          <button id="btn-prev-q" type="button" class="btn-3d btn-white">⬅️ Sebelumnya</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btn-next-q" type="button" class="btn-3d btn-sky">Berikutnya ➡️</button>
+            <button id="btn-finish-now" type="button" class="btn-3d btn-orange" style="display:none;">🏆 Lihat Hasil Akhir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: MODE ORANG TUA ==================== -->
+    <section id="screen-parent" class="screen">
+      <div class="session-topbar">
+        <div id="parent-conn-pill" class="status-pill">
+          <span class="status-dot"></span>
+          <span id="parent-conn-text">Menyiapkan Koneksi Sesi...</span>
+        </div>
+        <div class="topbar-actions">
+          <span id="parent-room-pill" class="status-pill">SESI: PAS1</span>
+          <button id="btn-switch-to-child" type="button" class="btn-3d btn-soft-sky" style="padding:7px 12px; font-size:0.84rem;">Mode Anak</button>
+          <button id="btn-parent-home" type="button" class="btn-3d btn-white" style="padding:7px 12px; font-size:0.84rem;">🏠 Beranda</button>
+        </div>
+      </div>
+
+      <div id="help-alert-banner" class="help-alert-banner">
+        <span id="help-alert-text">🙋‍♂️ Alvin meminta bantuan pada Soal 1!</span>
+        <button id="btn-dismiss-help" type="button" class="btn-3d btn-white" style="padding:6px 12px; font-size:0.8rem;">Oke, Mengerti</button>
+      </div>
+
+      <div class="panel-card">
+        <div class="parent-toolbar">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button id="btn-parent-qr-child" type="button" class="btn-3d btn-soft-sky">📱 QR Code Anak</button>
+            <button id="btn-parent-copy-child" type="button" class="btn-3d btn-white">📋 Salin Link Anak</button>
+            <button id="btn-parent-reset" type="button" class="btn-3d btn-soft-amber">🔄 Reset Jawaban</button>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <label for="select-parent-pkg" style="font-weight:800; font-size:0.86rem;">Mapel:</label>
+            <select id="select-parent-pkg" class="voice-select"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div id="metric-score" class="metric-val">0</div>
+          <div class="metric-lbl">Nilai Sementara</div>
+        </div>
+        <div class="metric-card">
+          <div id="metric-progress" class="metric-val" style="color:#4f46e5;">0/20</div>
+          <div class="metric-lbl">Progres Terjawab</div>
+        </div>
+        <div class="metric-card">
+          <div id="metric-correct-wrong" class="metric-val" style="color:#059669;">0 / 0</div>
+          <div class="metric-lbl">Benar / Salah</div>
+        </div>
+        <div class="metric-card">
+          <div id="metric-active-q" class="metric-val" style="color:#d97706;">Soal 1</div>
+          <div class="metric-lbl">Posisi Soal Aktif</div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <strong class="font-kids" style="font-size:1.08rem;">💌 Kirim Stiker Penyemangat ke Layar Anak</strong>
+        <div id="stickers-grid" class="stickers-grid"></div>
+      </div>
+
+      <div class="panel-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <strong class="font-kids" style="font-size:1.1rem;">📋 Rincian Soal (Live)</strong>
+          <div id="filter-tabs" class="filter-tabs" style="margin-bottom:0;">
+            <button type="button" class="filter-tab active" data-filter="all">Semua</button>
+            <button type="button" class="filter-tab" data-filter="wrong">Salah / Bimbingan</button>
+            <button type="button" class="filter-tab" data-filter="correct">Benar</button>
+            <button type="button" class="filter-tab" data-filter="unanswered">Belum Dijawab</button>
+          </div>
+        </div>
+        <div id="parent-questions-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-qr" class="modal-overlay">
+    <div class="modal-box animate-pop">
+      <h2 id="modal-qr-title" class="font-kids" style="font-size:1.4rem;">📱 QR Code Latihan</h2>
+      <p id="modal-qr-subtitle" style="font-size:0.9rem; color:var(--text-muted); margin-top:4px;">
+        Scan QR Code ini dengan kamera HP untuk langsung masuk sesi.
+      </p>
+      <div id="modal-qr-box" class="qr-frame"></div>
+      <div id="modal-qr-url" class="url-box"></div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <button id="btn-modal-qr-copy" type="button" class="btn-3d btn-sky">📋 Salin Link</button>
+        <button id="btn-modal-qr-close" type="button" class="btn-3d btn-white">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-finish" class="modal-overlay">
+    <div class="modal-box animate-pop">
+      <div style="font-size:3rem;">🏆🎉</div>
+      <h2 class="font-kids" style="font-size:1.6rem;">Hebat Sekali, <span id="finish-student-name">Alvin</span>!</h2>
+      <div class="final-score-box">
+        <div style="font-size:0.82rem; font-weight:800; color:#0369a1;">NILAI AKHIR KAMU</div>
+        <div id="finish-score-num" class="final-score-num">100</div>
+        <div id="finish-summary-text" style="font-weight:800; color:#334155;">Benar 20 dari 20 soal</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <a id="btn-finish-wa" href="#" target="_blank" rel="noopener" class="btn-3d btn-whatsapp">
+          💬 Kirim Hasil ke WhatsApp Orang Tua
+        </a>
+        <button id="btn-finish-replay" type="button" class="btn-3d btn-sky">🔄 Ulangi Latihan</button>
+        <button id="btn-finish-close" type="button" class="btn-3d btn-white">Selesai &amp; Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-sticker" class="modal-overlay">
+    <div class="modal-box animate-pop" style="border: 4px solid #facc15; background: linear-gradient(180deg, #fffbeb, #ffffff);">
+      <div style="font-size:0.82rem; font-weight:800; color:#b45309; letter-spacing:0.05em;">💌 PESAN DARI AYAH / BUNDA</div>
+      <div id="sticker-emoji" style="font-size:4.2rem; margin:10px 0;">🌟</div>
+      <h2 id="sticker-text" class="font-kids" style="font-size:1.5rem; color:#0f172a; margin-bottom:16px;">Semangat Belajar!</h2>
+      <button id="btn-sticker-close" type="button" class="btn-3d btn-orange">Terima Kasih! 💖</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script>
+(function (global) {
+  'use strict';
+
+  var PACKAGES = [
+    {
+      id: 'pjok_all',
+      title: 'PJOK',
+      subtitle: 'Gerak Dasar, Olahraga, Kebersihan & Hidup Sehat',
+      icon: '⚽',
+      countLabel: '20 Soal',
+      accent: '#059669',
+      bg: '#d1fae5'
+    },
+    {
+      id: 'musik_all',
+      title: 'Seni Musik',
+      subtitle: 'Bunyi, Alat Musik, Tangga Nada & Lagu Anak',
+      icon: '🎵',
+      countLabel: '20 Soal',
+      accent: '#7c3aed',
+      bg: '#ede9fe'
+    },
+    {
+      id: 'gabungan_all',
+      title: 'Gabungan (PJOK + Seni Musik)',
+      subtitle: 'Semua 40 Soal Kelas 1 SD Sekaligus',
+      icon: '📚',
+      countLabel: '40 Soal',
+      accent: '#0284c7',
+      bg: '#e0f2fe',
+      isAll: true
+    }
+  ];
+
+  var QUESTIONS = [
+    // ==================== PJOK (1 - 20) ====================
+    {
+      id: 1,
+      subject: 'pjok',
+      topic: 'pjok_gerak',
+      topicBadge: '⚽ PJOK • Gerak Dasar',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">🏃‍♂️🚶‍♂️</div><div class="q-visual-caption">Berjalan dan berlari berpindah tempat</div></div>',
+      questionText: 'Gerakan berpindah tempat seperti berjalan dan berlari disebut gerak ...',
+      narration: [{ lang: 'id-ID', text: 'Gerakan berpindah tempat seperti berjalan dan berlari disebut gerak, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'diam' },
+        { letter: 'B', text: 'lokomotor' },
+        { letter: 'C', text: 'tidur' }
+      ],
+      answerIndex: 1,
+      explanation: 'Gerak berpindah tempat seperti berjalan, berlari, dan melompat disebut gerak lokomotor.'
+    },
+    {
+      id: 2,
+      subject: 'pjok',
+      topic: 'pjok_olahraga',
+      topicBadge: '⚽ PJOK • Pemanasan',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">🤸‍♂️🙆‍♂️</div><div class="q-visual-caption">Melakukan peregangan sebelum olahraga</div></div>',
+      questionText: 'Sebelum mulai berolahraga, kita sebaiknya melakukan ...',
+      narration: [{ lang: 'id-ID', text: 'Sebelum mulai berolahraga, kita sebaiknya melakukan, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'pemanasan' },
+        { letter: 'B', text: 'tidur siang' },
+        { letter: 'C', text: 'makan permen' }
+      ],
+      answerIndex: 0,
+      explanation: 'Pemanasan menyiapkan otot dan tubuh agar tidak cedera saat berolahraga.'
+    },
+    {
+      id: 3,
+      subject: 'pjok',
+      topic: 'pjok_olahraga',
+      topicBadge: '⚽ PJOK • Sepak Bola',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">⚽🥅</div><div class="q-visual-caption">Permainan sepak bola di lapangan</div></div>',
+      questionText: 'Permainan sepak bola dimainkan dengan cara menendang bola memakai ...',
+      narration: [{ lang: 'id-ID', text: 'Permainan sepak bola dimainkan dengan cara menendang bola memakai, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'tangan' },
+        { letter: 'B', text: 'siku' },
+        { letter: 'C', text: 'kaki' }
+      ],
+      answerIndex: 2,
+      explanation: 'Dalam sepak bola, bola ditendang menggunakan kaki.'
+    },
+    {
+      id: 4,
+      subject: 'pjok',
+      topic: 'pjok_olahraga',
+      topicBadge: '⚽ PJOK • Permainan',
+      questionText: 'Alat yang digunakan untuk bermain lompat tali adalah ...',
+      narration: [{ lang: 'id-ID', text: 'Alat yang digunakan untuk bermain lompat tali adalah, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'tali' },
+        { letter: 'B', text: 'raket' },
+        { letter: 'C', text: 'tongkat' }
+      ],
+      answerIndex: 0,
+      explanation: 'Permainan lompat tali menggunakan alat berupa tali.'
+    },
+    {
+      id: 5,
+      subject: 'pjok',
+      topic: 'pjok_olahraga',
+      topicBadge: '⚽ PJOK • Bulu Tangkis',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">🏸</div><div class="q-visual-caption">Alat permainan bulu tangkis</div></div>',
+      questionText: 'Alat yang dipakai untuk memukul kok pada permainan bulu tangkis adalah ...',
+      narration: [{ lang: 'id-ID', text: 'Alat yang dipakai untuk memukul kok pada permainan bulu tangkis adalah, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'bola' },
+        { letter: 'B', text: 'raket' },
+        { letter: 'C', text: 'gayung' }
+      ],
+      answerIndex: 1,
+      explanation: 'Bulu tangkis dimainkan dengan memukul kok memakai raket.'
+    },
+    {
+      id: 6,
+      subject: 'pjok',
+      topic: 'pjok_olahraga',
+      topicBadge: '⚽ PJOK • Renang',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">🏊‍♂️💦</div><div class="q-visual-caption">Olahraga berenang</div></div>',
+      questionText: 'Olahraga berenang dilakukan di ...',
+      narration: [{ lang: 'id-ID', text: 'Olahraga berenang dilakukan di, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'lapangan' },
+        { letter: 'B', text: 'kamar tidur' },
+        { letter: 'C', text: 'kolam renang' }
+      ],
+      answerIndex: 2,
+      explanation: 'Berenang dilakukan di kolam renang.'
+    },
+    {
+      id: 7,
+      subject: 'pjok',
+      topic: 'pjok_gerak',
+      topicBadge: '⚽ PJOK • Gerak di Tempat',
+      questionText: 'Menggerakkan kepala menoleh ke kanan dan ke kiri dilakukan sambil ...',
+      narration: [{ lang: 'id-ID', text: 'Menggerakkan kepala menoleh ke kanan dan ke kiri dilakukan sambil, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'berdiri di tempat' },
+        { letter: 'B', text: 'berlari cepat' },
+        { letter: 'C', text: 'melompat tinggi' }
+      ],
+      answerIndex: 0,
+      explanation: 'Menoleh ke kanan dan ke kiri adalah gerak di tempat sambil berdiri rapi.'
+    },
+    {
+      id: 8,
+      subject: 'pjok',
+      topic: 'pjok_gerak',
+      topicBadge: '⚽ PJOK • Gerak Tubuh',
+      questionText: 'Gerakan menekuk kedua lutut sambil merendahkan badan disebut ...',
+      narration: [{ lang: 'id-ID', text: 'Gerakan menekuk kedua lutut sambil merendahkan badan disebut, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'berdiri tegak' },
+        { letter: 'B', text: 'berjongkok' },
+        { letter: 'C', text: 'melangkah' }
+      ],
+      answerIndex: 1,
+      explanation: 'Menekuk lutut dan merendahkan badan disebut gerakan berjongkok.'
+    },
+    {
+      id: 9,
+      subject: 'pjok',
+      topic: 'pjok_gerak',
+      topicBadge: '⚽ PJOK • Lempar Tangkap',
+      questionText: 'Saat bermain lempar tangkap bola, kita melempar bola menggunakan ...',
+      narration: [{ lang: 'id-ID', text: 'Saat bermain lempar tangkap bola, kita melempar bola menggunakan, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'kaki' },
+        { letter: 'B', text: 'lutut' },
+        { letter: 'C', text: 'tangan' }
+      ],
+      answerIndex: 2,
+      explanation: 'Melempar dan menangkap bola dilakukan memakai tangan.'
+    },
+    {
+      id: 10,
+      subject: 'pjok',
+      topic: 'pjok_gerak',
+      topicBadge: '⚽ PJOK • Keseimbangan',
+      questionText: 'Berdiri dengan satu kaki seperti burung bangau melatih ...',
+      narration: [{ lang: 'id-ID', text: 'Berdiri dengan satu kaki seperti burung bangau melatih, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'keseimbangan' },
+        { letter: 'B', text: 'kemalasan' },
+        { letter: 'C', text: 'rasa kantuk' }
+      ],
+      answerIndex: 0,
+      explanation: 'Sikap berdiri dengan satu kaki melatih keseimbangan tubuh.'
+    },
+    {
+      id: 11,
+      subject: 'pjok',
+      topic: 'pjok_sehat',
+      topicBadge: '⚽ PJOK • Setelah Olahraga',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">🥛💧</div><div class="q-visual-caption">Mengganti cairan tubuh setelah olahraga</div></div>',
+      questionText: 'Setelah selesai berolahraga, tubuh kita butuh istirahat dan minum ...',
+      narration: [{ lang: 'id-ID', text: 'Setelah selesai berolahraga, tubuh kita butuh istirahat dan minum, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'kopi panas' },
+        { letter: 'B', text: 'air putih' },
+        { letter: 'C', text: 'minuman bersoda' }
+      ],
+      answerIndex: 1,
+      explanation: 'Air putih paling baik untuk menggantikan cairan tubuh setelah berolahraga.'
+    },
+    {
+      id: 12,
+      subject: 'pjok',
+      topic: 'pjok_sehat',
+      topicBadge: '⚽ PJOK • Kebersihan Diri',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">🧼👐</div><div class="q-visual-caption">Mencuci tangan sebelum makan</div></div>',
+      questionText: 'Sebelum makan, kita harus mencuci tangan menggunakan air dan ...',
+      narration: [{ lang: 'id-ID', text: 'Sebelum makan, kita harus mencuci tangan menggunakan air dan, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'pasir' },
+        { letter: 'B', text: 'minyak' },
+        { letter: 'C', text: 'sabun' }
+      ],
+      answerIndex: 2,
+      explanation: 'Mencuci tangan dengan air dan sabun menghilangkan kuman penyakit.'
+    },
+    {
+      id: 13,
+      subject: 'pjok',
+      topic: 'pjok_sehat',
+      topicBadge: '⚽ PJOK • Kesehatan Gigi',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">🪥😁</div><div class="q-visual-caption">Menjaga gigi bersih dan sehat</div></div>',
+      questionText: 'Agar gigi tetap bersih dan sehat, kita menggosok gigi minimal ... sehari.',
+      narration: [{ lang: 'id-ID', text: 'Agar gigi tetap bersih dan sehat, kita menggosok gigi minimal, titik-titik, sehari.' }],
+      options: [
+        { letter: 'A', text: 'dua kali' },
+        { letter: 'B', text: 'seminggu sekali' },
+        { letter: 'C', text: 'tidak pernah' }
+      ],
+      answerIndex: 0,
+      explanation: 'Kita dianjurkan menggosok gigi minimal dua kali sehari, yaitu setelah sarapan dan sebelum tidur.'
+    },
+    {
+      id: 14,
+      subject: 'pjok',
+      topic: 'pjok_sehat',
+      topicBadge: '⚽ PJOK • Makanan Sehat',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">🥦🥕🍎🍌</div><div class="q-visual-caption">Makanan bergizi untuk tubuh</div></div>',
+      questionText: 'Contoh makanan sehat yang baik untuk pertumbuhan tubuh adalah ...',
+      narration: [{ lang: 'id-ID', text: 'Contoh makanan sehat yang baik untuk pertumbuhan tubuh adalah, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'permen dan keripik' },
+        { letter: 'B', text: 'sayur dan buah' },
+        { letter: 'C', text: 'es krim terus' }
+      ],
+      answerIndex: 1,
+      explanation: 'Sayur dan buah kaya vitamin yang baik untuk pertumbuhan tubuh.'
+    },
+    {
+      id: 15,
+      subject: 'pjok',
+      topic: 'pjok_sehat',
+      topicBadge: '⚽ PJOK • Istirahat',
+      questionText: 'Tidur yang cukup di malam hari membuat tubuh kita terasa ...',
+      narration: [{ lang: 'id-ID', text: 'Tidur yang cukup di malam hari membuat tubuh kita terasa, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'lemas' },
+        { letter: 'B', text: 'sakit' },
+        { letter: 'C', text: 'segar' }
+      ],
+      answerIndex: 2,
+      explanation: 'Tidur cukup membuat badan kembali segar saat bangun pagi.'
+    },
+    {
+      id: 16,
+      subject: 'pjok',
+      topic: 'pjok_sehat',
+      topicBadge: '⚽ PJOK • Merawat Tubuh',
+      questionText: 'Kuku tangan yang sudah panjang dan kotor sebaiknya ...',
+      narration: [{ lang: 'id-ID', text: 'Kuku tangan yang sudah panjang dan kotor sebaiknya, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'dipotong rapi' },
+        { letter: 'B', text: 'digigit' },
+        { letter: 'C', text: 'dibiarkan saja' }
+      ],
+      answerIndex: 0,
+      explanation: 'Kuku panjang harus dipotong rapi agar tidak menjadi sarang kotoran dan kuman.'
+    },
+    {
+      id: 17,
+      subject: 'pjok',
+      topic: 'pjok_olahraga',
+      topicBadge: '⚽ PJOK • Pakaian Olahraga',
+      questionText: 'Memakai pakaian olahraga yang tepat membuat kita lebih ...',
+      narration: [{ lang: 'id-ID', text: 'Memakai pakaian olahraga yang tepat membuat kita lebih, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'sulit bergerak' },
+        { letter: 'B', text: 'nyaman bergerak' },
+        { letter: 'C', text: 'cepat lelah' }
+      ],
+      answerIndex: 1,
+      explanation: 'Pakaian olahraga menyerap keringat dan membuat tubuh nyaman bergerak.'
+    },
+    {
+      id: 18,
+      subject: 'pjok',
+      topic: 'pjok_sikap',
+      topicBadge: '⚽ PJOK • Sikap Sportif',
+      questionText: 'Jika kalah dalam perlombaan, sikap kita yang baik adalah ...',
+      narration: [{ lang: 'id-ID', text: 'Jika kalah dalam perlombaan, sikap kita yang baik adalah, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'marah-marah' },
+        { letter: 'B', text: 'menangis keras' },
+        { letter: 'C', text: 'menerima dengan sportif' }
+      ],
+      answerIndex: 2,
+      explanation: 'Menerima kekalahan dengan lapang dada adalah sikap sportif.'
+    },
+    {
+      id: 19,
+      subject: 'pjok',
+      topic: 'pjok_sikap',
+      topicBadge: '⚽ PJOK • Sikap Sportif',
+      questionText: 'Saat menang dalam pertandingan, kita tidak boleh bersikap ...',
+      narration: [{ lang: 'id-ID', text: 'Saat menang dalam pertandingan, kita tidak boleh bersikap, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'sombong' },
+        { letter: 'B', text: 'ramah' },
+        { letter: 'C', text: 'bersalaman' }
+      ],
+      answerIndex: 0,
+      explanation: 'Saat menang kita tetap rendah hati dan tidak boleh sombong.'
+    },
+    {
+      id: 20,
+      subject: 'pjok',
+      topic: 'pjok_sehat',
+      topicBadge: '⚽ PJOK • Manfaat Olahraga',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">💪🌟</div><div class="q-visual-caption">Rajin berolahraga setiap pekan</div></div>',
+      questionText: 'Berolahraga secara teratur membuat tubuh kita menjadi ...',
+      narration: [{ lang: 'id-ID', text: 'Berolahraga secara teratur membuat tubuh kita menjadi, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'mudah sakit' },
+        { letter: 'B', text: 'sehat dan kuat' },
+        { letter: 'C', text: 'selalu lesu' }
+      ],
+      answerIndex: 1,
+      explanation: 'Olahraga teratur menjaga tubuh tetap sehat, bugar, dan kuat.'
+    },
+
+    // ==================== SENI MUSIK (21 - 40) ====================
+    {
+      id: 21,
+      subject: 'musik',
+      topic: 'musik_bunyi',
+      topicBadge: '🎵 Seni Musik • Bunyi Alam',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">🌧️💨</div><div class="q-visual-caption">Suara yang berasal dari alam</div></div>',
+      questionText: 'Contoh bunyi yang berasal dari alam adalah suara ...',
+      narration: [{ lang: 'id-ID', text: 'Contoh bunyi yang berasal dari alam adalah suara, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'klakson mobil' },
+        { letter: 'B', text: 'hujan dan angin' },
+        { letter: 'C', text: 'peluit wasit' }
+      ],
+      answerIndex: 1,
+      explanation: 'Suara hujan dan angin adalah contoh bunyi alam.'
+    },
+    {
+      id: 22,
+      subject: 'musik',
+      topic: 'musik_bunyi',
+      topicBadge: '🎵 Seni Musik • Bunyi Buatan',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">👏</div><div class="q-visual-caption">Suara yang dibuat oleh manusia</div></div>',
+      questionText: 'Contoh bunyi buatan manusia adalah suara ...',
+      narration: [{ lang: 'id-ID', text: 'Contoh bunyi buatan manusia adalah suara, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'tepuk tangan' },
+        { letter: 'B', text: 'kicau burung' },
+        { letter: 'C', text: 'ombak laut' }
+      ],
+      answerIndex: 0,
+      explanation: 'Tepuk tangan adalah contoh bunyi buatan manusia.'
+    },
+    {
+      id: 23,
+      subject: 'musik',
+      topic: 'musik_alat',
+      topicBadge: '🎵 Seni Musik • Alat Musik Tiup',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">🪈</div><div class="q-visual-caption">Alat musik yang ditiup</div></div>',
+      questionText: 'Alat musik yang dimainkan dengan cara ditiup adalah ...',
+      narration: [{ lang: 'id-ID', text: 'Alat musik yang dimainkan dengan cara ditiup adalah, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'gitar' },
+        { letter: 'B', text: 'drum' },
+        { letter: 'C', text: 'seruling' }
+      ],
+      answerIndex: 2,
+      explanation: 'Seruling dimainkan dengan cara ditiup.'
+    },
+    {
+      id: 24,
+      subject: 'musik',
+      topic: 'musik_alat',
+      topicBadge: '🎵 Seni Musik • Alat Musik Pukul',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">🥁</div><div class="q-visual-caption">Alat musik yang dipukul</div></div>',
+      questionText: 'Alat musik yang dimainkan dengan cara dipukul adalah ...',
+      narration: [{ lang: 'id-ID', text: 'Alat musik yang dimainkan dengan cara dipukul adalah, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'gendang' },
+        { letter: 'B', text: 'biola' },
+        { letter: 'C', text: 'terompet' }
+      ],
+      answerIndex: 0,
+      explanation: 'Gendang dimainkan dengan cara dipukul.'
+    },
+    {
+      id: 25,
+      subject: 'musik',
+      topic: 'musik_alat',
+      topicBadge: '🎵 Seni Musik • Alat Musik Petik',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">🎸</div><div class="q-visual-caption">Alat musik berdawai atau bersenar</div></div>',
+      questionText: 'Alat musik yang dimainkan dengan cara dipetik senarnya adalah ...',
+      narration: [{ lang: 'id-ID', text: 'Alat musik yang dimainkan dengan cara dipetik senarnya adalah, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'piano' },
+        { letter: 'B', text: 'gitar' },
+        { letter: 'C', text: 'kendang' }
+      ],
+      answerIndex: 1,
+      explanation: 'Gitar dimainkan dengan cara memetik senarnya.'
+    },
+    {
+      id: 26,
+      subject: 'musik',
+      topic: 'musik_alat',
+      topicBadge: '🎵 Seni Musik • Alat Musik Gesek',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">🎻</div><div class="q-visual-caption">Alat musik yang digesek</div></div>',
+      questionText: 'Alat musik yang dimainkan dengan cara digesek adalah ...',
+      narration: [{ lang: 'id-ID', text: 'Alat musik yang dimainkan dengan cara digesek adalah, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'seruling' },
+        { letter: 'B', text: 'tamborin' },
+        { letter: 'C', text: 'biola' }
+      ],
+      answerIndex: 2,
+      explanation: 'Biola dimainkan dengan cara digesek memakai busur.'
+    },
+    {
+      id: 27,
+      subject: 'musik',
+      topic: 'musik_tradisional',
+      topicBadge: '🎵 Seni Musik • Alat Musik Daerah',
+      questionText: 'Angklung adalah alat musik tradisional dari Jawa Barat yang terbuat dari ...',
+      narration: [{ lang: 'id-ID', text: 'Angklung adalah alat musik tradisional dari Jawa Barat yang terbuat dari, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'bambu' },
+        { letter: 'B', text: 'besi' },
+        { letter: 'C', text: 'plastik' }
+      ],
+      answerIndex: 0,
+      explanation: 'Angklung terbuat dari tabung-tabung bambu.'
+    },
+    {
+      id: 28,
+      subject: 'musik',
+      topic: 'musik_tradisional',
+      topicBadge: '🎵 Seni Musik • Angklung',
+      questionText: 'Alat musik angklung dimainkan dengan cara ...',
+      narration: [{ lang: 'id-ID', text: 'Alat musik angklung dimainkan dengan cara, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'ditiup' },
+        { letter: 'B', text: 'digoyangkan' },
+        { letter: 'C', text: 'dipetik' }
+      ],
+      answerIndex: 1,
+      explanation: 'Angklung menghasilkan bunyi merdu saat digoyangkan.'
+    },
+    {
+      id: 29,
+      subject: 'musik',
+      topic: 'musik_nada',
+      topicBadge: '🎵 Seni Musik • Tangga Nada',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">🎼🎶</div><div class="q-visual-caption">Urutan tangga nada: do, re, mi, fa, sol, la, si</div></div>',
+      questionText: 'Nada pertama pada urutan tangga nada adalah ...',
+      narration: [{ lang: 'id-ID', text: 'Nada pertama pada urutan tangga nada adalah, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'mi' },
+        { letter: 'B', text: 'sol' },
+        { letter: 'C', text: 'do' }
+      ],
+      answerIndex: 2,
+      explanation: 'Tangga nada dimulai dari nada do.'
+    },
+    {
+      id: 30,
+      subject: 'musik',
+      topic: 'musik_nada',
+      topicBadge: '🎵 Seni Musik • Tangga Nada',
+      questionText: 'Setelah nada do, re, mi, nada berikutnya adalah ...',
+      narration: [{ lang: 'id-ID', text: 'Setelah nada do, re, mi, nada berikutnya adalah, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'fa' },
+        { letter: 'B', text: 'la' },
+        { letter: 'C', text: 'si' }
+      ],
+      answerIndex: 0,
+      explanation: 'Urutan tangga nada adalah do, re, mi, fa, sol, la, si.'
+    },
+    {
+      id: 31,
+      subject: 'musik',
+      topic: 'musik_nada',
+      topicBadge: '🎵 Seni Musik • Tangga Nada',
+      questionText: 'Setelah nada sol, nada berikutnya adalah ...',
+      narration: [{ lang: 'id-ID', text: 'Setelah nada sol, nada berikutnya adalah, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 're' },
+        { letter: 'B', text: 'la' },
+        { letter: 'C', text: 'do' }
+      ],
+      answerIndex: 1,
+      explanation: 'Setelah nada sol adalah nada la.'
+    },
+    {
+      id: 32,
+      subject: 'musik',
+      topic: 'musik_irama',
+      topicBadge: '🎵 Seni Musik • Tempo',
+      questionText: 'Cepat atau lambatnya ketukan dalam sebuah lagu disebut ...',
+      narration: [{ lang: 'id-ID', text: 'Cepat atau lambatnya ketukan dalam sebuah lagu disebut, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'warna' },
+        { letter: 'B', text: 'bentuk' },
+        { letter: 'C', text: 'tempo' }
+      ],
+      answerIndex: 2,
+      explanation: 'Tempo adalah cepat atau lambatnya ketukan sebuah lagu.'
+    },
+    {
+      id: 33,
+      subject: 'musik',
+      topic: 'musik_irama',
+      topicBadge: '🎵 Seni Musik • Dinamika Suara',
+      questionText: 'Suara nyanyian yang pelan dan halus disebut suara ...',
+      narration: [{ lang: 'id-ID', text: 'Suara nyanyian yang pelan dan halus disebut suara, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'lembut' },
+        { letter: 'B', text: 'keras' },
+        { letter: 'C', text: 'bising' }
+      ],
+      answerIndex: 0,
+      explanation: 'Suara yang pelan dan halus disebut suara lembut.'
+    },
+    {
+      id: 34,
+      subject: 'musik',
+      topic: 'musik_lagu',
+      topicBadge: '🎵 Seni Musik • Lagu Anak',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">🎈🎈🎈🎈🎈</div><div class="q-visual-caption">Lagu anak "Balonku Ada Lima"</div></div>',
+      questionText: 'Lagu "Balonku Ada Lima" bercerita tentang ...',
+      narration: [{ lang: 'id-ID', text: 'Lagu Balonku Ada Lima bercerita tentang, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'kereta api' },
+        { letter: 'B', text: 'balon warna-warni' },
+        { letter: 'C', text: 'bintang di langit' }
+      ],
+      answerIndex: 1,
+      explanation: 'Lagu Balonku Ada Lima bercerita tentang lima balon yang beraneka warna.'
+    },
+    {
+      id: 35,
+      subject: 'musik',
+      topic: 'musik_lagu',
+      topicBadge: '🎵 Seni Musik • Lagu Anak',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">✨⭐🌙</div><div class="q-visual-caption">Lagu anak "Bintang Kecil"</div></div>',
+      questionText: 'Lagu "Bintang Kecil" menceritakan benda yang ada di ...',
+      narration: [{ lang: 'id-ID', text: 'Lagu Bintang Kecil menceritakan benda yang ada di, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'dalam laut' },
+        { letter: 'B', text: 'halaman rumah' },
+        { letter: 'C', text: 'langit yang tinggi' }
+      ],
+      answerIndex: 2,
+      explanation: 'Bintang kecil bersinar di langit yang tinggi.'
+    },
+    {
+      id: 36,
+      subject: 'musik',
+      topic: 'musik_lagu',
+      topicBadge: '🎵 Seni Musik • Lagu Anak',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">🚂🚃🚃</div><div class="q-visual-caption">Lagu anak "Naik Kereta Api"</div></div>',
+      questionText: 'Lagu "Naik Kereta Api" menyebut kendaraan ...',
+      narration: [{ lang: 'id-ID', text: 'Lagu Naik Kereta Api menyebut kendaraan, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'kereta api' },
+        { letter: 'B', text: 'pesawat terbang' },
+        { letter: 'C', text: 'kapal laut' }
+      ],
+      answerIndex: 0,
+      explanation: 'Lagu Naik Kereta Api bercerita tentang naik kereta api.'
+    },
+    {
+      id: 37,
+      subject: 'musik',
+      topic: 'musik_lagu',
+      topicBadge: '🎵 Seni Musik • Lagu Kebangsaan',
+      visualHtml: '<div class="q-visual-card"><div class="q-visual-emoji" aria-hidden="true">🇮🇩🎤</div><div class="q-visual-caption">Lagu kebangsaan negara kita</div></div>',
+      questionText: 'Lagu kebangsaan negara Indonesia berjudul ...',
+      narration: [{ lang: 'id-ID', text: 'Lagu kebangsaan negara Indonesia berjudul, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'Pelangi-Pelangi' },
+        { letter: 'B', text: 'Indonesia Raya' },
+        { letter: 'C', text: 'Cicak di Dinding' }
+      ],
+      answerIndex: 1,
+      explanation: 'Lagu kebangsaan negara Indonesia adalah Indonesia Raya ciptaan W.R. Supratman.'
+    },
+    {
+      id: 38,
+      subject: 'musik',
+      topic: 'musik_sikap',
+      topicBadge: '🎵 Seni Musik • Sikap Bernyanyi',
+      questionText: 'Saat menyanyikan lagu Indonesia Raya, kita harus ...',
+      narration: [{ lang: 'id-ID', text: 'Saat menyanyikan lagu Indonesia Raya, kita harus, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'berlari-lari' },
+        { letter: 'B', text: 'duduk santai' },
+        { letter: 'C', text: 'berdiri tegak' }
+      ],
+      answerIndex: 2,
+      explanation: 'Saat menyanyikan lagu kebangsaan Indonesia Raya, kita berdiri tegak dengan sikap hormat.'
+    },
+    {
+      id: 39,
+      subject: 'musik',
+      topic: 'musik_irama',
+      topicBadge: '🎵 Seni Musik • Irama',
+      questionText: 'Bertepuk tangan saat bernyanyi sebaiknya mengikuti ... lagu.',
+      narration: [{ lang: 'id-ID', text: 'Bertepuk tangan saat bernyanyi sebaiknya mengikuti, titik-titik, lagu.' }],
+      options: [
+        { letter: 'A', text: 'irama' },
+        { letter: 'B', text: 'warna' },
+        { letter: 'C', text: 'bau' }
+      ],
+      answerIndex: 0,
+      explanation: 'Tepuk tangan yang mengikuti irama membuat nyanyian terdengar rapi dan indah.'
+    },
+    {
+      id: 40,
+      subject: 'musik',
+      topic: 'musik_sikap',
+      topicBadge: '🎵 Seni Musik • Bernyanyi Bersama',
+      questionText: 'Saat bernyanyi bersama teman-teman di kelas, suara kita harus ...',
+      narration: [{ lang: 'id-ID', text: 'Saat bernyanyi bersama teman-teman di kelas, suara kita harus, titik-titik.' }],
+      options: [
+        { letter: 'A', text: 'berebut keras' },
+        { letter: 'B', text: 'kompak' },
+        { letter: 'C', text: 'berbisik saja' }
+      ],
+      answerIndex: 1,
+      explanation: 'Bernyanyi bersama dengan kompak membuat lagu terdengar merdu dan serasi.'
+    }
+  ];
+
+  global.QUIZ_DATA = {
+    PACKAGES: PACKAGES,
+    QUESTIONS: QUESTIONS
+  };
+})(window);
+
+  </script>
+  <script>
+﻿(function (global) {
+  'use strict';
+
+  var VOICE_PREF_KEY = 'quiz_preferred_id_voice_v1';
+  var SPEED_PREF_KEY = 'quiz_narration_speed_v1';
+
+  var audioCtx = null;
+  var preferredIdVoiceURI = '';
+  var currentSpeedMode = 'normal';
+  var speechRunId = 0;
+  var activeTimer = null;
+
+  try {
+    preferredIdVoiceURI = global.localStorage.getItem(VOICE_PREF_KEY) || '';
+    var savedSpeed = global.localStorage.getItem(SPEED_PREF_KEY);
+    if (savedSpeed === 'slow' || savedSpeed === 'normal' || savedSpeed === 'fast') {
+      currentSpeedMode = savedSpeed;
+    }
+  } catch (e) {
+    // Ignore storage access errors
+  }
+
+  function isSpeechSupported() {
+    return typeof global.speechSynthesis !== 'undefined' && typeof global.SpeechSynthesisUtterance !== 'undefined';
+  }
+
+  function getAudioContext() {
+    if (!audioCtx) {
+      var Ctx = global.AudioContext || global.webkitAudioContext;
+      if (Ctx) {
+        audioCtx = new Ctx();
+      }
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(function () {});
+    }
+    return audioCtx;
+  }
+
+  function rankIndonesianVoice(voice) {
+    var name = (voice.name || '').toLowerCase();
+    var lang = (voice.lang || '').toLowerCase();
+    if (lang.indexOf('id') !== 0 && name.indexOf('indonesia') === -1) return 0;
+
+    var score = 10;
+    if (lang === 'id-id' || lang === 'id_id') score += 20;
+    if (name.indexOf('natural') !== -1 || name.indexOf('online') !== -1) score += 50;
+    if (name.indexOf('gadis') !== -1) score += 40;
+    if (name.indexOf('ardi') !== -1) score += 32;
+    if (name.indexOf('google') !== -1) score += 38;
+    if (name.indexOf('damayanti') !== -1) score += 30;
+    if (voice.localService === false) score += 5;
+    return score;
+  }
+
+  function rankEnglishVoice(voice) {
+    var name = (voice.name || '').toLowerCase();
+    var lang = (voice.lang || '').toLowerCase();
+    if (lang.indexOf('en') !== 0) return 0;
+
+    var score = 10;
+    if (lang === 'en-us' || lang === 'en_us') score += 25;
+    else if (lang === 'en-gb' || lang === 'en_gb') score += 18;
+    if (name.indexOf('natural') !== -1 || name.indexOf('online') !== -1) score += 45;
+    if (name.indexOf('jenny') !== -1 || name.indexOf('aria') !== -1 || name.indexOf('samantha') !== -1) score += 35;
+    if (name.indexOf('google') !== -1) score += 32;
+    return score;
+  }
+
+  function getAvailableIndonesianVoices() {
+    if (!isSpeechSupported()) return [];
+    var voices = global.speechSynthesis.getVoices() || [];
+    return voices
+      .map(function (v) { return { voice: v, score: rankIndonesianVoice(v) }; })
+      .filter(function (item) { return item.score > 0; })
+      .sort(function (a, b) { return b.score - a.score; })
+      .map(function (item) { return item.voice; });
+  }
+
+  function pickBestVoice(lang) {
+    if (!isSpeechSupported()) return null;
+    var voices = global.speechSynthesis.getVoices() || [];
+    if (!voices.length) return null;
+
+    var isId = /^id/i.test(lang || 'id-ID');
+    if (isId) {
+      var idVoices = getAvailableIndonesianVoices();
+      if (preferredIdVoiceURI) {
+        for (var i = 0; i < idVoices.length; i++) {
+          if (idVoices[i].voiceURI === preferredIdVoiceURI) return idVoices[i];
+        }
+      }
+      return idVoices[0] || null;
+    }
+
+    var bestEn = null;
+    var bestScore = 0;
+    for (var j = 0; j < voices.length; j++) {
+      var s = rankEnglishVoice(voices[j]);
+      if (s > bestScore) {
+        bestScore = s;
+        bestEn = voices[j];
+      }
+    }
+    return bestEn;
+  }
+
+  function setPreferredIdVoice(voiceURI) {
+    preferredIdVoiceURI = voiceURI || '';
+    try {
+      global.localStorage.setItem(VOICE_PREF_KEY, preferredIdVoiceURI);
+    } catch (e) {
+      // Ignore storage errors
+    }
+  }
+
+  function getPreferredIdVoiceURI() {
+    var best = pickBestVoice('id-ID');
+    return preferredIdVoiceURI || (best ? best.voiceURI : '');
+  }
+
+  function setSpeedMode(mode) {
+    if (mode === 'slow' || mode === 'normal' || mode === 'fast') {
+      currentSpeedMode = mode;
+      try {
+        global.localStorage.setItem(SPEED_PREF_KEY, mode);
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+  }
+
+  function getSpeedMode() {
+    return currentSpeedMode;
+  }
+
+  function getRatesForMode(mode) {
+    if (mode === 'slow') return { id: 0.78, en: 0.72 };
+    if (mode === 'fast') return { id: 1.08, en: 0.98 };
+    return { id: 0.94, en: 0.86 };
+  }
+
+  function unlock() {
+    getAudioContext();
+    if (isSpeechSupported()) {
+      global.speechSynthesis.getVoices();
+    }
+  }
+
+  function stop() {
+    speechRunId += 1;
+    if (activeTimer) {
+      clearTimeout(activeTimer);
+      activeTimer = null;
+    }
+    if (isSpeechSupported()) {
+      try {
+        global.speechSynthesis.cancel();
+      } catch (e) {
+        // Ignore mobile browser cancel edge-case
+      }
+    }
+  }
+
+  function cleanTextForProsody(text, lang) {
+    var str = String(text || '').trim();
+    if (!str) return '';
+    if (/^id/i.test(lang)) {
+      // Beri jeda napas halus sebelum tanda tanya dan setelah koma agar intonasi lebih ekspresif
+      str = str.replace(/\.\.\./g, ', ').replace(/\s+/g, ' ');
+    }
+    return str;
+  }
+
+  function speakSingleSegment(segment, speedMode, runId) {
+    return new Promise(function (resolve) {
+      if (runId !== speechRunId || !isSpeechSupported()) {
+        resolve(false);
+        return;
+      }
+
+      var lang = segment.lang || 'id-ID';
+      var text = cleanTextForProsody(segment.text, lang);
+      if (!text) {
+        resolve(true);
+        return;
+      }
+
+      var rates = getRatesForMode(speedMode || currentSpeedMode);
+      var isId = /^id/i.test(lang);
+
+      try {
+        var utterance = new global.SpeechSynthesisUtterance(text);
+        utterance.lang = lang;
+        utterance.rate = typeof segment.rate === 'number' ? segment.rate : (isId ? rates.id : rates.en);
+        utterance.pitch = typeof segment.pitch === 'number' ? segment.pitch : (isId ? 1.08 : 1.02);
+        utterance.volume = 1;
+
+        var voice = pickBestVoice(lang);
+        if (voice) {
+          utterance.voice = voice;
+        }
+
+        var done = false;
+        var safetyTimer = null;
+
+        function finish(ok) {
+          if (done) return;
+          done = true;
+          if (safetyTimer) clearTimeout(safetyTimer);
+          resolve(ok);
+        }
+
+        utterance.onend = function () { finish(true); };
+        utterance.onerror = function () { finish(false); };
+
+        // Perkiraan durasi aman kalau browser mobile tidak memanggil onend
+        var fallbackMs = Math.min(12000, Math.max(2500, text.length * 140));
+        safetyTimer = setTimeout(function () { finish(true); }, fallbackMs);
+
+        global.speechSynthesis.speak(utterance);
+      } catch (e) {
+        resolve(false);
+      }
+    });
+  }
+
+  function waitPause(ms, runId) {
+    return new Promise(function (resolve) {
+      if (runId !== speechRunId) {
+        resolve(false);
+        return;
+      }
+      activeTimer = setTimeout(function () {
+        activeTimer = null;
+        resolve(runId === speechRunId);
+      }, ms);
+    });
+  }
+
+  function speakSequence(segments, opts) {
+    opts = opts || {};
+    stop();
+
+    if (!Array.isArray(segments) || !segments.length || !isSpeechSupported()) {
+      if (typeof opts.onEnd === 'function') opts.onEnd();
+      return Promise.resolve(false);
+    }
+
+    var myRunId = speechRunId;
+    var speedMode = opts.speed || currentSpeedMode;
+    if (typeof opts.onStart === 'function') opts.onStart();
+
+    var idx = 0;
+    function next() {
+      if (myRunId !== speechRunId || idx >= segments.length) {
+        if (typeof opts.onEnd === 'function') opts.onEnd();
+        return Promise.resolve(myRunId === speechRunId);
+      }
+
+      var seg = segments[idx++];
+      var pauseMs = typeof seg.pauseAfter === 'number' ? seg.pauseAfter : 200;
+
+      return speakSingleSegment(seg, speedMode, myRunId).then(function () {
+        if (myRunId !== speechRunId || idx >= segments.length) {
+          if (typeof opts.onEnd === 'function') opts.onEnd();
+          return myRunId === speechRunId;
+        }
+        return waitPause(pauseMs, myRunId).then(function (ok) {
+          if (!ok) {
+            if (typeof opts.onEnd === 'function') opts.onEnd();
+            return false;
+          }
+          return next();
+        });
+      });
+    }
+
+    return next();
+  }
+
+  function speakQuestion(question, opts) {
+    opts = opts || {};
+    if (!question) return Promise.resolve(false);
+
+    var includeOptions = opts.includeOptions !== false;
+    var segments = [];
+
+    if (Array.isArray(question.narration) && question.narration.length) {
+      question.narration.forEach(function (seg, i) {
+        segments.push({
+          lang: seg.lang || 'id-ID',
+          text: seg.text,
+          pauseAfter: i === question.narration.length - 1 ? 320 : 180
+        });
+      });
+    } else if (question.questionText) {
+      segments.push({ lang: 'id-ID', text: question.questionText, pauseAfter: 320 });
+    }
+
+    if (includeOptions && Array.isArray(question.options)) {
+      question.options.forEach(function (opt, idx) {
+        var optLang = opt.lang || 'id-ID';
+        var optText = opt.speech || opt.text;
+        var pauseEnd = idx === question.options.length - 1 ? 100 : 220;
+
+        if (/^id/i.test(optLang)) {
+          segments.push({
+            lang: 'id-ID',
+            text: opt.letter + ', ' + optText,
+            pauseAfter: pauseEnd
+          });
+        } else {
+          segments.push({
+            lang: 'id-ID',
+            text: opt.letter + ',',
+            pauseAfter: 80
+          });
+          segments.push({
+            lang: optLang,
+            text: optText,
+            pauseAfter: pauseEnd
+          });
+        }
+      });
+    }
+
+    return speakSequence(segments, opts);
+  }
+
+  function speakText(text, lang, opts) {
+    opts = opts || {};
+    return speakSequence([{ lang: lang || 'id-ID', text: text, pauseAfter: 50 }], opts);
+  }
+
+  function playTone(freq, startOffset, duration, type, volume) {
+    var ctx = getAudioContext();
+    if (!ctx) return;
+
+    var now = ctx.currentTime + (startOffset || 0);
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(volume || 0.14, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  }
+
+  function playClick() {
+    playTone(540, 0, 0.06, 'triangle', 0.08);
+  }
+
+  function playCorrect() {
+    playTone(523.25, 0, 0.14, 'triangle', 0.15);
+    playTone(659.25, 0.09, 0.14, 'triangle', 0.15);
+    playTone(783.99, 0.18, 0.24, 'triangle', 0.17);
+  }
+
+  function playWrong() {
+    playTone(270, 0, 0.16, 'sine', 0.13);
+    playTone(220, 0.14, 0.22, 'sine', 0.13);
+  }
+
+  function playSticker() {
+    playTone(587.33, 0, 0.11, 'triangle', 0.14);
+    playTone(783.99, 0.1, 0.11, 'triangle', 0.14);
+    playTone(987.77, 0.2, 0.24, 'triangle', 0.16);
+  }
+
+  function playHelp() {
+    playTone(660, 0, 0.14, 'sine', 0.14);
+    playTone(880, 0.16, 0.18, 'sine', 0.14);
+  }
+
+  function playFanfare() {
+    playTone(523.25, 0, 0.14, 'triangle', 0.15);
+    playTone(659.25, 0.12, 0.14, 'triangle', 0.15);
+    playTone(783.99, 0.24, 0.14, 'triangle', 0.15);
+    playTone(1046.5, 0.36, 0.38, 'triangle', 0.18);
+  }
+
+  if (isSpeechSupported() && typeof global.speechSynthesis.onvoiceschanged !== 'undefined') {
+    global.speechSynthesis.onvoiceschanged = function () {
+      if (typeof global.onQuizVoicesUpdated === 'function') {
+        global.onQuizVoicesUpdated();
+      }
+    };
+  }
+
+  global.QuizAudio = {
+    isSpeechSupported: isSpeechSupported,
+    getAvailableIndonesianVoices: getAvailableIndonesianVoices,
+    setPreferredIdVoice: setPreferredIdVoice,
+    getPreferredIdVoiceURI: getPreferredIdVoiceURI,
+    setSpeedMode: setSpeedMode,
+    getSpeedMode: getSpeedMode,
+    unlock: unlock,
+    stop: stop,
+    speakSequence: speakSequence,
+    speakQuestion: speakQuestion,
+    speakText: speakText,
+    playClick: playClick,
+    playCorrect: playCorrect,
+    playWrong: playWrong,
+    playSticker: playSticker,
+    playHelp: playHelp,
+    playFanfare: playFanfare
+  };
+})(window);
+
+
+
+  </script>
+  <script>
+(function (global) {
+  'use strict';
+
+  var SETTINGS_KEY = 'quiz_pjok_musik_settings_v1';
+  var LOCAL_STATE_PREFIX = 'quiz_pjok_musik_state_';
+  var LOCAL_CMD_PREFIX = 'quiz_pjok_musik_cmd_';
+
+  var activePeer = null;
+  var activeConn = null;
+  var activeChannel = null;
+  var storageListener = null;
+  var reconnectTimer = null;
+  var currentRole = null;
+  var currentRoom = 'PAS1';
+  var onMessageHandler = null;
+  var onStatusHandler = null;
+  var lastKnownState = null;
+
+  function sanitizeRoom(room) {
+    var clean = String(room || 'PAS1').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+    return clean || 'PAS1';
+  }
+
+  function generateRoomCode() {
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var out = '';
+    for (var i = 0; i < 6; i++) {
+      out += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return out;
+  }
+
+  function normalizeBaseUrl(url) {
+    if (!url || typeof url !== 'string') return '';
+    var trimmed = url.trim();
+    if (!trimmed) return '';
+    if (!/^https?:\/\//i.test(trimmed)) {
+      trimmed = 'https://' + trimmed;
+    }
+    return trimmed.split('?')[0].split('#')[0];
+  }
+
+  function isLocalEnvironment() {
+    var proto = global.location.protocol;
+    var host = global.location.hostname;
+    return proto === 'file:' || host === 'localhost' || host === '127.0.0.1';
+  }
+
+  function getSettings() {
+    var defaults = {
+      childName: 'Alvin',
+      room: 'PAS1',
+      githubUrl: '',
+      parentPhone: ''
+    };
+    try {
+      var raw = global.localStorage.getItem(SETTINGS_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          defaults.childName = parsed.childName || 'Alvin';
+          defaults.room = sanitizeRoom(parsed.room || 'PAS1');
+          defaults.githubUrl = parsed.githubUrl || '';
+          defaults.parentPhone = parsed.parentPhone || '';
+        }
+      }
+    } catch (e) {}
+    return defaults;
+  }
+
+  function saveSettings(next) {
+    var cur = getSettings();
+    var merged = {
+      childName: typeof next.childName === 'string' && next.childName.trim()
+        ? next.childName.trim().slice(0, 32)
+        : cur.childName,
+      room: typeof next.room === 'string' ? sanitizeRoom(next.room) : cur.room,
+      githubUrl: typeof next.githubUrl === 'string' ? normalizeBaseUrl(next.githubUrl) : cur.githubUrl,
+      parentPhone: typeof next.parentPhone === 'string' ? next.parentPhone.trim() : cur.parentPhone
+    };
+    try {
+      global.localStorage.setItem(SETTINGS_KEY, JSON.stringify(merged));
+    } catch (e) {}
+    return merged;
+  }
+
+  function getBaseUrl() {
+    var settings = getSettings();
+    var currentClean = (global.location.origin && global.location.origin !== 'null')
+      ? global.location.origin + global.location.pathname
+      : global.location.href.split('?')[0].split('#')[0];
+
+    if (isLocalEnvironment() && settings.githubUrl) {
+      return settings.githubUrl;
+    }
+    return currentClean;
+  }
+
+  function buildRoleUrl(role, room, pkg) {
+    var base = getBaseUrl();
+    var sep = base.indexOf('?') >= 0 ? '&' : '?';
+    var cleanRoom = sanitizeRoom(room);
+    var cleanPkg = encodeURIComponent(pkg || 'pjok_all');
+    return base + sep + 'role=' + encodeURIComponent(role) + '&room=' + encodeURIComponent(cleanRoom) + '&pkg=' + cleanPkg;
+  }
+
+  function renderQRCode(containerEl, text, size) {
+    if (!containerEl) return;
+    size = size || 200;
+    containerEl.innerHTML = '';
+
+    var rendered = false;
+    if (typeof global.QRCode === 'function') {
+      try {
+        new global.QRCode(containerEl, {
+          text: text,
+          width: size,
+          height: size,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: global.QRCode.CorrectLevel ? global.QRCode.CorrectLevel.M : 0
+        });
+        rendered = true;
+      } catch (e) {
+        rendered = false;
+      }
+    }
+
+    if (!rendered || !containerEl.children.length) {
+      var img = document.createElement('img');
+      img.width = size;
+      img.height = size;
+      img.alt = 'QR Code PJOK & Seni Musik';
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=' + size + 'x' + size + '&data=' + encodeURIComponent(text);
+      containerEl.appendChild(img);
+    }
+  }
+
+  function emitStatus(text, tone) {
+    if (typeof onStatusHandler === 'function') {
+      onStatusHandler(text, tone || 'pending');
+    }
+  }
+
+  function emitMessage(payload) {
+    if (payload && payload.type === 'SYNC_STATE' && payload.state) {
+      lastKnownState = payload.state;
+    }
+    if (typeof onMessageHandler === 'function') {
+      onMessageHandler(payload);
+    }
+  }
+
+  function saveLocalStateSnapshot(room, stateObj) {
+    try {
+      global.localStorage.setItem(LOCAL_STATE_PREFIX + room, JSON.stringify(stateObj));
+    } catch (e) {}
+  }
+
+  function readLocalStateSnapshot(room) {
+    try {
+      var raw = global.localStorage.getItem(LOCAL_STATE_PREFIX + room);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function disconnect() {
+    if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
+    if (activeChannel) { try { activeChannel.close(); } catch (e) {} activeChannel = null; }
+    if (storageListener) { global.removeEventListener('storage', storageListener); storageListener = null; }
+    if (activeConn) { try { activeConn.close(); } catch (e) {} activeConn = null; }
+    if (activePeer) { try { activePeer.destroy(); } catch (e) {} activePeer = null; }
+  }
+
+  function attachPeerConnection(conn) {
+    activeConn = conn;
+    conn.on('open', function () {
+      var label = currentRole === 'anak'
+        ? 'Terhubung Real-Time ke HP Orang Tua'
+        : 'Terhubung Real-Time ke Layar Anak';
+      emitStatus(label, 'connected');
+      if (currentRole === 'anak' && lastKnownState) {
+        try { conn.send({ type: 'SYNC_STATE', state: lastKnownState }); } catch (e) {}
+      } else if (currentRole === 'ortu') {
+        try { conn.send({ type: 'REQUEST_SYNC' }); } catch (e) {}
+      }
+    });
+    conn.on('data', function (data) {
+      if (data && typeof data === 'object') emitMessage(data);
+    });
+    conn.on('close', function () {
+      activeConn = null;
+      emitStatus(currentRole === 'anak' ? 'Siap Dipantau Orang Tua' : 'Menunggu Layar Anak...', 'ready');
+      schedulePeerDial();
+    });
+    conn.on('error', function () {});
+  }
+
+  function schedulePeerDial() {
+    if (!activePeer || activePeer.destroyed || activeConn || currentRole !== 'ortu') return;
+    if (reconnectTimer) clearTimeout(reconnectTimer);
+    reconnectTimer = setTimeout(function () {
+      if (!activePeer || activePeer.destroyed || activeConn) return;
+      try {
+        var conn = activePeer.connect('alvin-pjok-musik-anak-' + currentRoom, { reliable: true });
+        if (conn) attachPeerConnection(conn);
+      } catch (e) {}
+    }, 2500);
+  }
+
+  function initPeer(role, room) {
+    if (typeof global.Peer !== 'function') {
+      emitStatus('Sesi Lokal Aktif (Siap Antar-Tab)', 'local');
+      return;
+    }
+
+    var myPeerId = 'alvin-pjok-musik-' + role + '-' + room;
+    emitStatus('Menyiapkan Koneksi Sesi...', 'pending');
+
+    try {
+      activePeer = new global.Peer(myPeerId);
+    } catch (e) {
+      emitStatus('Sesi Lokal Aktif', 'local');
+      return;
+    }
+
+    activePeer.on('open', function () {
+      if (role === 'anak') {
+        emitStatus('Siap Dipantau Orang Tua', 'ready');
+      } else {
+        emitStatus('Menghubungkan ke Layar Anak...', 'pending');
+        var conn = activePeer.connect('alvin-pjok-musik-anak-' + room, { reliable: true });
+        if (conn) attachPeerConnection(conn);
+      }
+    });
+
+    activePeer.on('connection', function (conn) { attachPeerConnection(conn); });
+    activePeer.on('error', function () {
+      if (role === 'ortu' && !activeConn) {
+        emitStatus('Menunggu Layar Anak (Lokal Aktif)...', 'local');
+        schedulePeerDial();
+      } else if (!activeConn) {
+        emitStatus('Sesi Lokal Aktif', 'local');
+      }
+    });
+  }
+
+  function connect(role, room, handlers) {
+    disconnect();
+    handlers = handlers || {};
+    currentRole = role;
+    currentRoom = sanitizeRoom(room);
+    onMessageHandler = handlers.onMessage || null;
+    onStatusHandler = handlers.onStatus || null;
+
+    if (typeof global.BroadcastChannel === 'function') {
+      activeChannel = new global.BroadcastChannel('alvin-pjok-musik-quiz-' + currentRoom);
+      activeChannel.onmessage = function (ev) {
+        if (!ev || !ev.data || ev.data.senderRole === currentRole) return;
+        emitMessage(ev.data);
+      };
+    }
+
+    storageListener = function (ev) {
+      if (!ev || !ev.newValue) return;
+      if (ev.key === LOCAL_STATE_PREFIX + currentRoom && currentRole === 'ortu') {
+        try { emitMessage({ type: 'SYNC_STATE', state: JSON.parse(ev.newValue) }); } catch (e) {}
+      } else if (ev.key === LOCAL_CMD_PREFIX + currentRoom) {
+        try {
+          var cmd = JSON.parse(ev.newValue);
+          if (cmd && cmd.senderRole !== currentRole) emitMessage(cmd);
+        } catch (e) {}
+      }
+    };
+    global.addEventListener('storage', storageListener);
+
+    if (currentRole === 'ortu') {
+      var snap = readLocalStateSnapshot(currentRoom);
+      if (snap) {
+        setTimeout(function () { emitMessage({ type: 'SYNC_STATE', state: snap }); }, 60);
+      }
+    }
+
+    initPeer(currentRole, currentRoom);
+  }
+
+  function send(payload) {
+    if (!payload || typeof payload !== 'object') return;
+    var packet = {};
+    for (var k in payload) {
+      if (Object.prototype.hasOwnProperty.call(payload, k)) packet[k] = payload[k];
+    }
+    packet.senderRole = currentRole;
+    packet.ts = Date.now();
+
+    if (packet.type === 'SYNC_STATE' && packet.state) {
+      lastKnownState = packet.state;
+      saveLocalStateSnapshot(currentRoom, packet.state);
+    } else {
+      try { global.localStorage.setItem(LOCAL_CMD_PREFIX + currentRoom, JSON.stringify(packet)); } catch (e) {}
+    }
+
+    if (activeChannel) { try { activeChannel.postMessage(packet); } catch (e) {} }
+    if (activeConn && activeConn.open) { try { activeConn.send(packet); } catch (e) {} }
+  }
+
+  function formatPhoneForWa(phone) {
+    var digits = String(phone || '').replace(/\D/g, '');
+    if (!digits) return '';
+    if (digits.indexOf('0') === 0) return '62' + digits.slice(1);
+    return digits;
+  }
+
+  function buildWhatsAppSummaryUrl(stateObj, phone) {
+    var total = (stateObj.questionIds && stateObj.questionIds.length) || 1;
+    var correct = stateObj.correctCount || 0;
+    var score = Math.round((correct / total) * 100);
+    var stars = score >= 85 ? '⭐⭐⭐' : (score >= 60 ? '⭐⭐' : '⭐');
+
+    var pkgLabel = stateObj.packageTitle || 'PJOK & Seni Musik Kelas 1 SD';
+    var parentUrl = buildRoleUrl('ortu', stateObj.room || currentRoom, stateObj.packageId || 'pjok_all');
+    var lines = [
+      '*Laporan Latihan PJOK & Seni Musik Kelas 1 SD (' + pkgLabel + ')* 📝',
+      'Nama Siswa: *' + (stateObj.childName || 'Alvin') + '*',
+      'Kode Sesi: *' + (stateObj.room || currentRoom) + '*',
+      'Nilai Akhir: *' + score + '/100* ' + stars,
+      'Benar: ' + correct + ' dari ' + total + ' soal',
+      '',
+      'Pantau rincian soal di HP Orang Tua:',
+      parentUrl
+    ];
+
+    var cleanPhone = formatPhoneForWa(phone);
+    var encoded = encodeURIComponent(lines.join('\n'));
+    return cleanPhone
+      ? 'https://wa.me/' + cleanPhone + '?text=' + encoded
+      : 'https://wa.me/?text=' + encoded;
+  }
+
+  global.QuizSync = {
+    sanitizeRoom: sanitizeRoom,
+    generateRoomCode: generateRoomCode,
+    isLocalEnvironment: isLocalEnvironment,
+    getSettings: getSettings,
+    saveSettings: saveSettings,
+    getBaseUrl: getBaseUrl,
+    buildRoleUrl: buildRoleUrl,
+    renderQRCode: renderQRCode,
+    connect: connect,
+    disconnect: disconnect,
+    send: send,
+    buildWhatsAppSummaryUrl: buildWhatsAppSummaryUrl
+  };
+})(window);
+
+
+  </script>
+  <script>
+(function (global) {
+  'use strict';
+
+  var DATA = global.QUIZ_DATA;
+  var AUDIO = global.QuizAudio;
+  var SYNC = global.QuizSync;
+
+  var STICKERS = [
+    { emoji: '🌟', text: 'Semangat Belajar!', speech: 'Hebat! Ada pesan penyemangat dari Ayah dan Bunda! Semangat belajar ya!' },
+    { emoji: '👏', text: 'Anak Sehat & Kreatif!', speech: 'Luar biasa! Ayah dan Bunda bangga. Kamu anak sehat, pintar, dan kreatif!' },
+    { emoji: '🏆', text: 'Juara Kelas 1!', speech: 'Keren sekali! Kamu juara kelas satu!' },
+    { emoji: '📖', text: 'Baca Soal Pelan-Pelan Ya!', speech: 'Ayo simak soalnya pelan-pelan dengan baik ya sayang!' }
+  ];
+
+  var state = {
+    role: 'home',
+    childName: 'Alvin',
+    room: 'PAS1',
+    packageId: 'pjok_all',
+    questions: [],
+    currentIndex: 0,
+    answers: {},
+    autoAudio: true,
+    speed: 'normal',
+    parentFilter: 'all',
+    lastModalUrl: ''
+  };
+
+  var autoAdvanceTimer = null;
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function showToast(msg) {
+    var toast = $('toast');
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(function () {
+      toast.classList.remove('show');
+    }, 2600);
+  }
+
+  function copyText(text, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(msg);
+      }).catch(function () {
+        fallbackCopy(text, msg);
+      });
+    } else {
+      fallbackCopy(text, msg);
+    }
+  }
+
+  function fallbackCopy(text, msg) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(msg);
+    } catch (e) {
+      showToast('Silakan salin link secara manual.');
+    }
+    document.body.removeChild(ta);
+  }
+
+  function getPackageById(pkgId) {
+    for (var i = 0; i < DATA.PACKAGES.length; i++) {
+      if (DATA.PACKAGES[i].id === pkgId) return DATA.PACKAGES[i];
+    }
+    return DATA.PACKAGES[0];
+  }
+
+  function getQuestionsForPackage(pkgId) {
+    if (!pkgId || pkgId === 'gabungan_all') {
+      return DATA.QUESTIONS.slice();
+    }
+    if (pkgId === 'pjok_all') {
+      return DATA.QUESTIONS.filter(function (q) { return q.subject === 'pjok'; });
+    }
+    if (pkgId === 'musik_all') {
+      return DATA.QUESTIONS.filter(function (q) { return q.subject === 'musik'; });
+    }
+    var list = DATA.QUESTIONS.filter(function (q) { return q.topic === pkgId; });
+    return list.length ? list : DATA.QUESTIONS.slice();
+  }
+
+  function computeMetrics(questions, answersMap) {
+    var total = questions.length || 1;
+    var answered = 0;
+    var correct = 0;
+    var wrong = 0;
+    questions.forEach(function (q) {
+      if (Object.prototype.hasOwnProperty.call(answersMap, q.id)) {
+        answered += 1;
+        if (answersMap[q.id] === q.answerIndex) {
+          correct += 1;
+        } else {
+          wrong += 1;
+        }
+      }
+    });
+    var score = Math.round((correct / total) * 100);
+    return { total: total, answered: answered, correct: correct, wrong: wrong, score: score };
+  }
+
+  function showScreen(screenId) {
+    var all = document.querySelectorAll('.screen');
+    for (var i = 0; i < all.length; i++) {
+      all[i].classList.remove('active');
+    }
+    var target = $(screenId);
+    if (target) target.classList.add('active');
+  }
+
+  function updateHeaderBadge() {
+    var badge = $('header-active-pkg');
+    if (!badge) return;
+    if (state.role === 'home') {
+      badge.style.display = 'none';
+      return;
+    }
+    var pkg = getPackageById(state.packageId);
+    badge.textContent = pkg.icon + ' ' + pkg.title;
+    badge.style.display = 'inline-block';
+  }
+
+  function populateVoiceDropdown() {
+    var sel = $('select-id-voice');
+    if (!sel) return;
+    var voices = AUDIO.getAvailableIndonesianVoices();
+    sel.innerHTML = '';
+
+    if (!voices.length) {
+      var opt = document.createElement('option');
+      opt.value = '';
+      opt.textContent = 'Suara Default Browser (id-ID)';
+      sel.appendChild(opt);
+      return;
+    }
+
+    var currentUri = AUDIO.getPreferredIdVoiceURI();
+    voices.forEach(function (v) {
+      var option = document.createElement('option');
+      option.value = v.voiceURI;
+      option.textContent = v.name + ' (' + v.lang + ')';
+      if (v.voiceURI === currentUri) option.selected = true;
+      sel.appendChild(option);
+    });
+  }
+
+  function renderHomePackages() {
+    var grid = $('pkg-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    DATA.PACKAGES.forEach(function (pkg) {
+      var isSelected = state.packageId === pkg.id;
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'pkg-card' + (pkg.isAll ? ' pkg-card-all' : '') + (isSelected ? ' selected' : '');
+
+      var tagHtml = isSelected ? '<span class="pkg-selected-tag">Dipilih</span>' : '';
+      if (pkg.isAll) {
+        card.innerHTML =
+          '<div style="display:flex; align-items:center; gap:12px;">' +
+            '<span class="pkg-emoji">' + pkg.icon + '</span>' +
+            '<div>' +
+              '<div class="pkg-title">' + pkg.title + '</div>' +
+              '<div class="pkg-sub">' + pkg.subtitle + ' • ' + pkg.countLabel + '</div>' +
+            '</div>' +
+          '</div>' +
+          tagHtml;
+      } else {
+        card.innerHTML =
+          '<div class="pkg-card-head">' +
+            '<span class="pkg-emoji">' + pkg.icon + '</span>' +
+            (tagHtml || '<span class="pkg-pill" style="background:' + pkg.bg + '; color:' + pkg.accent + ';">' + pkg.countLabel + '</span>') +
+          '</div>' +
+          '<div class="pkg-title">' + pkg.title + '</div>' +
+          '<div class="pkg-sub">' + pkg.subtitle + '</div>';
+      }
+
+      card.addEventListener('click', function () {
+        AUDIO.playClick();
+        state.packageId = pkg.id;
+        renderHomePackages();
+      });
+
+      grid.appendChild(card);
+    });
+  }
+
+  function syncInputsToState() {
+    var nameEl = $('input-child-name');
+    var roomEl = $('input-room-code');
+    if (nameEl) state.childName = nameEl.value.trim() || 'Alvin';
+    if (roomEl) {
+      state.room = SYNC.sanitizeRoom(roomEl.value);
+      roomEl.value = state.room;
+    }
+    SYNC.saveSettings({ childName: state.childName, room: state.room });
+  }
+
+  function openQrModal(role) {
+    syncInputsToState();
+    var url = SYNC.buildRoleUrl(role, state.room, state.packageId);
+    state.lastModalUrl = url;
+
+    $('modal-qr-title').textContent = role === 'anak'
+      ? '📱 QR Code Layar Anak (Sesi ' + state.room + ')'
+      : '📲 QR Code HP Orang Tua (Sesi ' + state.room + ')';
+
+    $('modal-qr-subtitle').textContent = role === 'anak'
+      ? 'Scan di HP / Tablet anak untuk langsung membuka soal PAS.'
+      : 'Scan di HP Orang Tua untuk memantau jawaban anak secara real-time.';
+
+    $('modal-qr-url').textContent = url;
+    SYNC.renderQRCode($('modal-qr-box'), url, 200);
+    $('modal-qr').classList.add('open');
+  }
+
+  function closeQrModal() {
+    $('modal-qr').classList.remove('open');
+  }
+
+  function buildSyncPayload() {
+    var metrics = computeMetrics(state.questions, state.answers);
+    var pkg = getPackageById(state.packageId);
+    return {
+      childName: state.childName,
+      room: state.room,
+      packageId: state.packageId,
+      packageTitle: pkg ? pkg.title : state.packageId,
+      currentIndex: state.currentIndex,
+      answers: state.answers,
+      questionIds: state.questions.map(function (q) { return q.id; }),
+      correctCount: metrics.correct,
+      answeredCount: metrics.answered,
+      score: metrics.score
+    };
+  }
+
+  function broadcastChildState() {
+    if (state.role !== 'anak') return;
+    SYNC.send({ type: 'SYNC_STATE', state: buildSyncPayload() });
+  }
+
+  function updateConnectionPill(role, text, tone) {
+    var pill = role === 'anak' ? $('child-conn-pill') : $('parent-conn-pill');
+    var label = role === 'anak' ? $('child-conn-text') : $('parent-conn-text');
+    if (!pill || !label) return;
+    pill.className = 'status-pill ' + (tone || '');
+    label.textContent = text;
+  }
+
+  function enterChildMode() {
+    AUDIO.unlock();
+    AUDIO.playClick();
+    syncInputsToState();
+    clearTimeout(autoAdvanceTimer);
+
+    state.role = 'anak';
+    state.questions = getQuestionsForPackage(state.packageId);
+    state.currentIndex = 0;
+    state.answers = {};
+
+    updateHeaderBadge();
+    showScreen('screen-child');
+    $('btn-child-room-copy').textContent = 'SESI: ' + state.room;
+
+    SYNC.connect('anak', state.room, {
+      onStatus: function (text, tone) { updateConnectionPill('anak', text, tone); },
+      onMessage: handleChildIncomingMessage
+    });
+
+    renderChildQuestion();
+    broadcastChildState();
+  }
+
+  function handleChildIncomingMessage(msg) {
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'REQUEST_SYNC') {
+      broadcastChildState();
+    } else if (msg.type === 'SEND_STICKER' && msg.sticker) {
+      showStickerPopup(msg.sticker);
+    } else if (msg.type === 'CHANGE_PACKAGE' && msg.packageId) {
+      clearTimeout(autoAdvanceTimer);
+      AUDIO.stop();
+      state.packageId = msg.packageId;
+      state.questions = getQuestionsForPackage(state.packageId);
+      state.currentIndex = 0;
+      state.answers = {};
+      updateHeaderBadge();
+      renderChildQuestion();
+      broadcastChildState();
+      showToast('Orang tua mengganti mata pelajaran.');
+    } else if (msg.type === 'RESET_ANSWERS') {
+      clearTimeout(autoAdvanceTimer);
+      AUDIO.stop();
+      state.currentIndex = 0;
+      state.answers = {};
+      renderChildQuestion();
+      broadcastChildState();
+      showToast('Jawaban direset oleh Orang Tua.');
+    }
+  }
+
+  function showStickerPopup(sticker) {
+    AUDIO.playSticker();
+    $('sticker-emoji').textContent = sticker.emoji || '🌟';
+    $('sticker-text').textContent = sticker.text || 'Semangat Belajar!';
+    $('modal-sticker').classList.add('open');
+    if (sticker.speech) AUDIO.speakText(sticker.speech, 'id-ID');
+  }
+
+  function speakActiveQuestion() {
+    var q = state.questions[state.currentIndex];
+    if (!q) return;
+
+    var btn = $('btn-speak-question');
+    AUDIO.speakQuestion(q, {
+      includeOptions: true,
+      speed: state.speed,
+      onStart: function () {
+        if (btn) {
+          btn.classList.add('animate-speaking');
+          btn.textContent = '🔊 Membacakan...';
+        }
+      },
+      onEnd: function () {
+        if (btn) {
+          btn.classList.remove('animate-speaking');
+          btn.textContent = '🔊 Dengarkan Soal';
+        }
+      }
+    });
+  }
+
+  function renderChildQuestion() {
+    clearTimeout(autoAdvanceTimer);
+    var q = state.questions[state.currentIndex];
+    if (!q) return;
+
+    var pkg = getPackageById(state.packageId);
+    var metrics = computeMetrics(state.questions, state.answers);
+    var isAnswered = Object.prototype.hasOwnProperty.call(state.answers, q.id);
+    var chosenIndex = isAnswered ? state.answers[q.id] : -1;
+
+    $('child-pkg-label').textContent = pkg.icon + ' ' + pkg.title;
+    $('child-student-label').textContent = state.childName;
+    $('child-answered-label').textContent = 'Terjawab: ' + metrics.answered + ' dari ' + metrics.total + ' soal';
+    $('child-score-pill').textContent = '⭐ Nilai: ' + metrics.score;
+    $('child-progress-bar').style.width = ((metrics.answered / metrics.total) * 100) + '%';
+
+    $('q-topic-badge').textContent = q.topicBadge;
+    $('q-counter').textContent = 'Soal ' + (state.currentIndex + 1) + ' / ' + state.questions.length;
+
+    var visualBox = $('q-visual-container');
+    if (q.visualHtml) {
+      visualBox.innerHTML = q.visualHtml;
+      visualBox.style.display = 'block';
+    } else {
+      visualBox.innerHTML = '';
+      visualBox.style.display = 'none';
+    }
+
+    $('q-text').textContent = q.questionText;
+
+    var stack = $('options-stack');
+    stack.innerHTML = '';
+
+    q.options.forEach(function (opt, idx) {
+      var row = document.createElement('div');
+      row.className = 'option-row';
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option-card-btn opt-pastel-' + opt.letter;
+      btn.disabled = isAnswered;
+
+      if (isAnswered) {
+        if (idx === q.answerIndex) btn.classList.add('is-correct');
+        else if (idx === chosenIndex) btn.classList.add('is-wrong');
+      }
+
+      var lockBadge = isAnswered ? '<span style="margin-left:auto; font-size:0.78rem; opacity:0.75;">🔒 Terkunci</span>' : '';
+      btn.innerHTML =
+        '<span class="option-letter-badge">' + opt.letter + '</span>' +
+        '<span>' + opt.text + '</span>' +
+        lockBadge;
+
+      btn.addEventListener('click', function () {
+        handleChildSelectOption(idx);
+      });
+
+      var miniAudio = document.createElement('button');
+      miniAudio.type = 'button';
+      miniAudio.className = 'option-speak-mini';
+      miniAudio.title = 'Dengarkan ' + opt.letter;
+      miniAudio.textContent = '🔊';
+      miniAudio.addEventListener('click', function (e) {
+        e.stopPropagation();
+        AUDIO.unlock();
+        AUDIO.speakText(opt.speech || opt.text, opt.lang || 'id-ID');
+      });
+
+      row.appendChild(btn);
+      row.appendChild(miniAudio);
+      stack.appendChild(row);
+    });
+
+    var banner = $('feedback-banner');
+    if (isAnswered) {
+      var isRight = chosenIndex === q.answerIndex;
+      var correctOpt = q.options[q.answerIndex];
+      banner.className = 'feedback-banner ' + (isRight ? 'correct' : 'wrong');
+      $('feedback-title').textContent = isRight
+        ? '🌟 Hebat! Jawabanmu Benar!'
+        : '💡 Jawaban yang tepat: ' + correctOpt.letter + '. ' + correctOpt.text;
+      $('feedback-desc').textContent = q.explanation;
+    } else {
+      banner.className = 'feedback-banner hidden';
+    }
+
+    $('btn-prev-q').disabled = state.currentIndex === 0;
+    var isLast = state.currentIndex >= state.questions.length - 1;
+    $('btn-next-q').style.display = isLast ? 'none' : 'inline-flex';
+    $('btn-finish-now').style.display = (isLast || metrics.answered === metrics.total) ? 'inline-flex' : 'none';
+
+    if (!isAnswered && state.autoAudio) {
+      setTimeout(function () {
+        if (state.role === 'anak' && !Object.prototype.hasOwnProperty.call(state.answers, q.id)) {
+          speakActiveQuestion();
+        }
+      }, 250);
+    }
+  }
+
+  function handleChildSelectOption(optIndex) {
+    var q = state.questions[state.currentIndex];
+    if (!q || Object.prototype.hasOwnProperty.call(state.answers, q.id)) return;
+
+    AUDIO.unlock();
+    AUDIO.stop();
+    state.answers[q.id] = optIndex;
+
+    if (optIndex === q.answerIndex) AUDIO.playCorrect();
+    else AUDIO.playWrong();
+
+    renderChildQuestion();
+    broadcastChildState();
+
+    clearTimeout(autoAdvanceTimer);
+    autoAdvanceTimer = setTimeout(function () {
+      if (state.role !== 'anak') return;
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex += 1;
+        renderChildQuestion();
+        broadcastChildState();
+      } else {
+        openFinishModal();
+      }
+    }, 2500);
+  }
+
+  function openFinishModal() {
+    clearTimeout(autoAdvanceTimer);
+    AUDIO.stop();
+    AUDIO.playFanfare();
+
+    var metrics = computeMetrics(state.questions, state.answers);
+    var settings = SYNC.getSettings();
+    $('finish-student-name').textContent = state.childName;
+    $('finish-score-num').textContent = metrics.score;
+    $('finish-summary-text').textContent = 'Benar ' + metrics.correct + ' dari ' + metrics.total + ' soal';
+    $('btn-finish-wa').href = SYNC.buildWhatsAppSummaryUrl(buildSyncPayload(), settings.parentPhone);
+    $('modal-finish').classList.add('open');
+
+    AUDIO.speakText(
+      'Hore! Hebat sekali ' + state.childName + '! Nilai akhir kamu adalah ' + metrics.score + '.',
+      'id-ID'
+    );
+  }
+
+  function enterParentMode() {
+    AUDIO.unlock();
+    AUDIO.playClick();
+    clearTimeout(autoAdvanceTimer);
+    AUDIO.stop();
+
+    syncInputsToState();
+    state.role = 'ortu';
+    state.questions = getQuestionsForPackage(state.packageId);
+
+    updateHeaderBadge();
+    showScreen('screen-parent');
+    $('parent-room-pill').textContent = 'SESI: ' + state.room;
+    populateParentPackageSelect();
+    renderStickersPanel();
+    renderParentDashboard();
+
+    SYNC.connect('ortu', state.room, {
+      onStatus: function (text, tone) { updateConnectionPill('ortu', text, tone); },
+      onMessage: handleParentIncomingMessage
+    });
+  }
+
+  function populateParentPackageSelect() {
+    var sel = $('select-parent-pkg');
+    if (!sel) return;
+    sel.innerHTML = '';
+    DATA.PACKAGES.forEach(function (pkg) {
+      var opt = document.createElement('option');
+      opt.value = pkg.id;
+      opt.textContent = pkg.icon + ' ' + pkg.title + ' (' + pkg.countLabel + ')';
+      if (pkg.id === state.packageId) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
+
+  function renderStickersPanel() {
+    var grid = $('stickers-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    STICKERS.forEach(function (stk) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-3d btn-soft-amber';
+      btn.style.flexDirection = 'column';
+      btn.style.padding = '12px 10px';
+      btn.innerHTML = '<span style="font-size:1.6rem;">' + stk.emoji + '</span><span style="font-size:0.8rem;">' + stk.text + '</span>';
+
+      btn.addEventListener('click', function () {
+        AUDIO.playClick();
+        SYNC.send({ type: 'SEND_STICKER', sticker: stk });
+        showToast('Stiker "' + stk.text + '" dikirim ke layar anak!');
+      });
+
+      grid.appendChild(btn);
+    });
+  }
+
+  function handleParentIncomingMessage(msg) {
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'SYNC_STATE' && msg.state) {
+      var incoming = msg.state;
+      state.childName = incoming.childName || state.childName;
+      state.packageId = incoming.packageId || state.packageId;
+      state.questions = getQuestionsForPackage(state.packageId);
+      state.currentIndex = typeof incoming.currentIndex === 'number' ? incoming.currentIndex : 0;
+      state.answers = incoming.answers && typeof incoming.answers === 'object' ? incoming.answers : {};
+      updateHeaderBadge();
+      populateParentPackageSelect();
+      renderParentDashboard();
+    } else if (msg.type === 'HELP_REQUEST') {
+      AUDIO.playHelp();
+      var qNum = (typeof msg.questionIndex === 'number' ? msg.questionIndex + 1 : 1);
+      $('help-alert-text').textContent = '🙋‍♂️ ' + (msg.childName || state.childName) + ' meminta bantuan pada Soal ' + qNum + '!';
+      $('help-alert-banner').classList.add('show');
+    }
+  }
+
+  function renderParentDashboard() {
+    var metrics = computeMetrics(state.questions, state.answers);
+    $('metric-score').textContent = metrics.score;
+    $('metric-progress').textContent = metrics.answered + '/' + metrics.total;
+    $('metric-correct-wrong').textContent = metrics.correct + ' / ' + metrics.wrong;
+    $('metric-active-q').textContent = 'Soal ' + (state.currentIndex + 1);
+
+    var listEl = $('parent-questions-list');
+    listEl.innerHTML = '';
+
+    var filtered = state.questions.map(function (q, idx) {
+      var hasAns = Object.prototype.hasOwnProperty.call(state.answers, q.id);
+      var ansIdx = hasAns ? state.answers[q.id] : -1;
+      var status = !hasAns ? 'unanswered' : (ansIdx === q.answerIndex ? 'correct' : 'wrong');
+      return { q: q, idx: idx, hasAns: hasAns, ansIdx: ansIdx, status: status };
+    }).filter(function (row) {
+      return state.parentFilter === 'all' || row.status === state.parentFilter;
+    });
+
+    if (!filtered.length) {
+      listEl.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted); font-weight:700;">Belum ada soal pada filter ini.</div>';
+      return;
+    }
+
+    filtered.forEach(function (row) {
+      var q = row.q;
+      var correctOpt = q.options[q.answerIndex];
+      var childChoiceText = row.hasAns
+        ? q.options[row.ansIdx].letter + '. ' + q.options[row.ansIdx].text
+        : 'Belum dijawab';
+
+      var badgeText = row.status === 'correct'
+        ? '✅ Benar'
+        : (row.status === 'wrong' ? '❌ Perlu Bimbingan' : '⏳ Belum Dijawab');
+
+      var item = document.createElement('div');
+      item.className = 'parent-q-item status-' + row.status;
+      item.innerHTML =
+        '<div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">' +
+          '<strong>Soal ' + (row.idx + 1) + ' • ' + q.topicBadge + '</strong>' +
+          '<span style="font-weight:800; font-size:0.84rem;">' + badgeText + '</span>' +
+        '</div>' +
+        '<div style="font-weight:700; margin-bottom:8px;">' + q.questionText + '</div>' +
+        '<div style="font-size:0.86rem; display:flex; flex-wrap:wrap; gap:12px; color:#334155;">' +
+          '<span>Jawaban Anak: <strong>' + childChoiceText + '</strong></span>' +
+          '<span>Kunci Jawaban: <strong>' + correctOpt.letter + '. ' + correctOpt.text + '</strong></span>' +
+        '</div>' +
+        '<div style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">💡 ' + q.explanation + '</div>';
+
+      listEl.appendChild(item);
+    });
+  }
+
+  function goHome() {
+    clearTimeout(autoAdvanceTimer);
+    AUDIO.stop();
+    SYNC.disconnect();
+    state.role = 'home';
+    updateHeaderBadge();
+    showScreen('screen-home');
+  }
+
+  function bindEvents() {
+    $('btn-random-room').addEventListener('click', function () {
+      AUDIO.playClick();
+      var code = SYNC.generateRoomCode();
+      $('input-room-code').value = code;
+      syncInputsToState();
+      showToast('Kode Sesi baru: ' + code);
+    });
+
+    $('select-id-voice').addEventListener('change', function (e) {
+      AUDIO.setPreferredIdVoice(e.target.value);
+    });
+
+    $('btn-test-voice').addEventListener('click', function () {
+      AUDIO.unlock();
+      AUDIO.speakSequence([
+        { lang: 'id-ID', text: 'Halo! Ayo belajar PJOK dan Seni Musik bersama dengan gembira.', pauseAfter: 160 },
+        { lang: 'id-ID', text: 'A, B, C, semangat belajar ya!', pauseAfter: 100 }
+      ], { speed: state.speed });
+    });
+
+    $('btn-toggle-github-cfg').addEventListener('click', function () {
+      var box = $('github-cfg-box');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    });
+
+    $('btn-save-github-cfg').addEventListener('click', function () {
+      var saved = SYNC.saveSettings({
+        githubUrl: $('input-github-url').value,
+        parentPhone: $('input-parent-phone').value
+      });
+      $('input-github-url').value = saved.githubUrl;
+      $('input-parent-phone').value = saved.parentPhone;
+      showToast('Pengaturan GitHub & WhatsApp disimpan!');
+    });
+
+    $('btn-copy-child-link').addEventListener('click', function () {
+      syncInputsToState();
+      copyText(SYNC.buildRoleUrl('anak', state.room, state.packageId), 'Link Tab Anak disalin!');
+    });
+
+    $('btn-copy-parent-link').addEventListener('click', function () {
+      syncInputsToState();
+      copyText(SYNC.buildRoleUrl('ortu', state.room, state.packageId), 'Link HP Orang Tua disalin!');
+    });
+
+    $('btn-qr-child').addEventListener('click', function () { openQrModal('anak'); });
+    $('btn-qr-parent').addEventListener('click', function () { openQrModal('ortu'); });
+
+    $('btn-enter-child').addEventListener('click', enterChildMode);
+    $('btn-enter-parent').addEventListener('click', enterParentMode);
+
+    $('btn-child-home').addEventListener('click', goHome);
+    $('btn-switch-to-parent').addEventListener('click', enterParentMode);
+    $('btn-child-room-copy').addEventListener('click', function () {
+      copyText(SYNC.buildRoleUrl('ortu', state.room, state.packageId), 'Link pantau sesi ' + state.room + ' disalin!');
+    });
+
+    $('btn-ask-help').addEventListener('click', function () {
+      AUDIO.playHelp();
+      SYNC.send({ type: 'HELP_REQUEST', childName: state.childName, questionIndex: state.currentIndex });
+      showToast('Permintaan bantuan dikirim ke HP Orang Tua!');
+    });
+
+    $('btn-speak-question').addEventListener('click', function () {
+      AUDIO.unlock();
+      speakActiveQuestion();
+    });
+
+    $('btn-toggle-auto').addEventListener('click', function () {
+      state.autoAudio = !state.autoAudio;
+      $('btn-toggle-auto').textContent = 'Auto: ' + (state.autoAudio ? 'ON' : 'OFF');
+      showToast(state.autoAudio ? 'Suara pembaca otomatis diaktifkan.' : 'Suara pembaca otomatis dimatikan.');
+    });
+
+    $('select-speed').addEventListener('change', function (e) {
+      state.speed = e.target.value;
+      AUDIO.setSpeedMode(state.speed);
+    });
+
+    $('btn-prev-q').addEventListener('click', function () {
+      if (state.currentIndex > 0) {
+        AUDIO.stop();
+        clearTimeout(autoAdvanceTimer);
+        state.currentIndex -= 1;
+        renderChildQuestion();
+        broadcastChildState();
+      }
+    });
+
+    $('btn-next-q').addEventListener('click', function () {
+      if (state.currentIndex + 1 < state.questions.length) {
+        AUDIO.stop();
+        clearTimeout(autoAdvanceTimer);
+        state.currentIndex += 1;
+        renderChildQuestion();
+        broadcastChildState();
+      }
+    });
+
+    $('btn-next-now').addEventListener('click', function () {
+      clearTimeout(autoAdvanceTimer);
+      AUDIO.stop();
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex += 1;
+        renderChildQuestion();
+        broadcastChildState();
+      } else {
+        openFinishModal();
+      }
+    });
+
+    $('btn-finish-now').addEventListener('click', openFinishModal);
+
+    $('btn-parent-home').addEventListener('click', goHome);
+    $('btn-switch-to-child').addEventListener('click', enterChildMode);
+    $('btn-dismiss-help').addEventListener('click', function () {
+      $('help-alert-banner').classList.remove('show');
+    });
+
+    $('btn-parent-qr-child').addEventListener('click', function () { openQrModal('anak'); });
+    $('btn-parent-copy-child').addEventListener('click', function () {
+      copyText(SYNC.buildRoleUrl('anak', state.room, state.packageId), 'Link Anak disalin!');
+    });
+
+    $('btn-parent-reset').addEventListener('click', function () {
+      state.answers = {};
+      state.currentIndex = 0;
+      SYNC.send({ type: 'RESET_ANSWERS' });
+      renderParentDashboard();
+      showToast('Jawaban latihan direset!');
+    });
+
+    $('select-parent-pkg').addEventListener('change', function (e) {
+      state.packageId = e.target.value;
+      state.questions = getQuestionsForPackage(state.packageId);
+      state.answers = {};
+      state.currentIndex = 0;
+      updateHeaderBadge();
+      SYNC.send({ type: 'CHANGE_PACKAGE', packageId: state.packageId });
+      renderParentDashboard();
+    });
+
+    var filterBtns = document.querySelectorAll('#filter-tabs .filter-tab');
+    for (var i = 0; i < filterBtns.length; i++) {
+      filterBtns[i].addEventListener('click', function (e) {
+        for (var j = 0; j < filterBtns.length; j++) filterBtns[j].classList.remove('active');
+        e.currentTarget.classList.add('active');
+        state.parentFilter = e.currentTarget.getAttribute('data-filter') || 'all';
+        renderParentDashboard();
+      });
+    }
+
+    $('btn-modal-qr-copy').addEventListener('click', function () {
+      copyText(state.lastModalUrl, 'Link sesi berhasil disalin!');
+    });
+    $('btn-modal-qr-close').addEventListener('click', closeQrModal);
+    $('modal-qr').addEventListener('click', function (e) {
+      if (e.target === $('modal-qr')) closeQrModal();
+    });
+
+    $('btn-finish-replay').addEventListener('click', function () {
+      $('modal-finish').classList.remove('open');
+      state.currentIndex = 0;
+      state.answers = {};
+      renderChildQuestion();
+      broadcastChildState();
+    });
+    $('btn-finish-close').addEventListener('click', function () {
+      $('modal-finish').classList.remove('open');
+    });
+    $('btn-sticker-close').addEventListener('click', function () {
+      $('modal-sticker').classList.remove('open');
+    });
+  }
+
+  function init() {
+    var settings = SYNC.getSettings();
+    state.childName = settings.childName || 'Alvin';
+    state.room = settings.room || 'PAS1';
+    state.speed = AUDIO.getSpeedMode();
+
+    $('input-child-name').value = state.childName;
+    $('input-room-code').value = state.room;
+    $('input-github-url').value = settings.githubUrl || '';
+    $('input-parent-phone').value = settings.parentPhone || '';
+    $('select-speed').value = state.speed;
+
+    global.onQuizVoicesUpdated = populateVoiceDropdown;
+    populateVoiceDropdown();
+    bindEvents();
+
+    var params = new URLSearchParams(global.location.search);
+    var urlRole = params.get('role');
+    var urlRoom = params.get('room');
+    var urlPkg = params.get('pkg');
+
+    if (urlRoom) {
+      state.room = SYNC.sanitizeRoom(urlRoom);
+      $('input-room-code').value = state.room;
+    }
+    if (urlPkg) {
+      state.packageId = getPackageById(urlPkg).id;
+    }
+
+    renderHomePackages();
+
+    if (urlRole === 'anak') {
+      enterChildMode();
+    } else if (urlRole === 'ortu') {
+      enterParentMode();
+    } else {
+      showScreen('screen-home');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})(window);
+
+
+  </script>
+</body>
+</html>
